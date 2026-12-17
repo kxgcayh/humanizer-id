@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.6.0] — kxgcayh fork
+
+- Verify packaged data, reviewed spelling and terminology, and 19 journal records. Correct the inherited Disastra citation and a duplicate example. Add offline validation to CI.
+
 ## [3.5.0] — kxgcayh fork
 
 - Use local context for definitions, artifacts, questions and time clauses. Protect common filenames, paths and the official ITS name.

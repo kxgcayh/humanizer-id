@@ -26,9 +26,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest build
 
+      - name: Validate packaged data and reference index
+        run: python -m tools.validate_references
+
       - name: Run Full Test Suite (pytest)
         run: |
-          pytest tests/
+          python -m pytest tests/
 
       - name: Verify CLI Demo
         run: |

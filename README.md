@@ -12,7 +12,7 @@
 
 **Panduan penyuntingan bahasa Indonesia akademik & profesional untuk agen AI**
 
-[Fork guide](FORK.md) · [Original project](https://github.com/apissaj/humanizer-id)
+[Fork guide](FORK.md) · [Data maintenance](tools/README.md) · [Evaluation corpus](corpus/README.md) · [Original project](https://github.com/apissaj/humanizer-id)
 
 Install this fork from a checkout with `python -m pip install .`. The registry package belongs to the upstream project.
 
@@ -25,7 +25,7 @@ Install this fork from a checkout with `python -m pip install .`. The registry p
 
 ---
 
-**Humanizer ID** adalah buku aturan yang dibaca agen AI setiap sesi penyuntingan naskah Indonesia. Ia membersihkan kalke terjemahan mesin, nominalisasi bertumpuk, verba ringan, fragmentasi kalimat, dan pola khas keluaran LLM — lalu berhenti di situ: pembersih pola, bukan penentu gaya. 790 kaidah preskriptif bersumber dokumen resmi lengkap nomor halaman. Satu induk + empat belas sub-kaidah (lima strata + sembilan domain) dimuat sesuai kebutuhan naskah, plus mesin audit deterministik ber-CLI. Integritas ilmiah mengikat: nol fabrikasi data, dan ini **bukan** alat bypass detektor AI.
+**Humanizer ID** adalah buku aturan yang dibaca agen AI setiap sesi penyuntingan naskah Indonesia. Ia membersihkan kalke terjemahan mesin, nominalisasi bertumpuk, verba ringan, fragmentasi kalimat, dan pola khas keluaran LLM — lalu berhenti di situ: pembersih pola, bukan penentu gaya. Koleksi ini berisi 1.118 kaidah. Satu induk + empat belas sub-kaidah (lima strata + sembilan domain) dimuat sesuai kebutuhan naskah, plus mesin audit deterministik ber-CLI. Integritas ilmiah mengikat: nol fabrikasi data, dan ini **bukan** alat bypass detektor AI.
 
 ## Sebelum & Sesudah
 
@@ -73,7 +73,7 @@ Sejak v2.1.0 panduan editorial dipecah agar hemat konteks agen: induk dimuat dul
 | [skills/humanizer-id-esai-konten-digital](skills/humanizer-id-esai-konten-digital/SKILL.md) | 4 blok: anti-klise blog/LinkedIn AI, suara penulis & ritme, salindia & copy web | Esai/blog/presentasi |
 | [jurnal/](jurnal/SKILL.md) | Modul jurnal bereputasi: IMRaD, checklist 28 poin, template abstrak/cover letter | Naskah Scopus/SINTA |
 
-Arsip provenance sesi bedah tersimpan di [references/log-integrasi-kaidah.md](references/log-integrasi-kaidah.md) (bukan aturan operasional). Setiap entri kaidah berformat **Pola → Perbaikan → Sebab** dengan sitasi halaman sumber.
+Arsip provenance sesi bedah tersimpan di [references/log-integrasi-kaidah.md](references/log-integrasi-kaidah.md) (bukan aturan operasional). Setiap entri kaidah berformat **Pola → Perbaikan → Sebab** dengan catatan sumber jika tersedia.
 
 ## Mode Kerja
 
@@ -193,7 +193,7 @@ python scripts/audit.py naskah.md --cek-sitasi --cek-miring --score --json
 
 ## Sumber Resmi
 
-Seluruh kaidah **bukan karangan bebas** — setiap aturan ditelusuri dari dokumen resmi dengan nomor halaman, tersimpan penuh di [references/](references/):
+Catatan di [references/](references/) memuat sumber dan contoh pemakaian. Sebagian kaidah lama masih memerlukan pemeriksaan sumber.
 
 | Sumber | Kontribusi |
 |--------|-----------|
@@ -212,8 +212,8 @@ Seluruh kaidah **bukan karangan bebas** — setiap aturan ditelusuri dari dokume
 
 Dataset terbuka di [data/](data/):
 
-- [data/kalke-indonesia.json](data/kalke-indonesia.json) - 790 entri leksikon kalke, verba ringan, pola antisipatif & *WP:AISIGNS*, kaidah morfologi EYD V.
-- [data/glosarium-lintas-bidang.json](data/glosarium-lintas-bidang.json) - 214 padanan istilah baku (Teknologi 71, Bisnis 67, Linguistik 27, Jurnalistik 28, Hukum 21).
+- [data/kalke-indonesia.json](data/kalke-indonesia.json) - 1.118 entri leksikon kalke, verba ringan, pola antisipatif & *WP:AISIGNS*, kaidah morfologi EYD V.
+- [data/glosarium-lintas-bidang.json](data/glosarium-lintas-bidang.json) - 233 padanan istilah baku (Teknologi 90, Bisnis 67, Linguistik 27, Jurnalistik 28, Hukum 21).
 - [data/pedoman-kampus.json](data/pedoman-kampus.json) - 18 preset (16 perguruan tinggi + 2 jurnal nasional).
 
 ## Preset Kampus
@@ -274,7 +274,7 @@ Bukan. Humanizer ID membersihkan pola tulisan AI agar terbaca manusiawi dan prof
 Ya. CLI auditor 100% pustaka standar Python tanpa dependensi; seluruh kaidah tersimpan lokal di data/ dan references/.
 
 **Apa bedanya dengan alat penyunting naskah AI generik?**
-Humanizer ID khusus bahasa Indonesia: 790 kaidah preskriptif bersumber dokumen resmi dengan nomor halaman, bukan penyaring gaya generik.
+Humanizer ID memuat 1.118 kaidah bahasa Indonesia.
 
 **Apa itu sub-kaidah (skill)?**
 Folder berisi SKILL.md yang memperdalam satu ranah (ejaan, sintaksis, diksi, wacana, naskah resmi). Sub-kaidah merujuk kaidah induk lewat ID (mis. TBB-021) dan tidak pernah menduplikasinya - menambah satu tak mengubah induk.

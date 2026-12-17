@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-sintaksis
 description: Use when fixing sintaksis & kalimat efektif Indonesia.
-version: 3.5.0
+version: 3.6.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -258,9 +258,9 @@ Kutipan: footnote nama pengarang tidak dibalik (berbeda dari daftar pustaka); ha
 
 ---
 
-### CI. Kutipan Kurung Bersubjek `Menurut (Nama Tahun)` (DiSastra 2021)
+### CI. Kutipan Kurung Bersubjek `Menurut (Nama Tahun)` (DiSastra 5(1))
 
-1. **Pola:** *Menurut (Mulyana 2005:21) menyatakan bahwa konteks merupakan...* → **Perbaikan:** *Mulyana (2005:21) menyatakan bahwa konteks merupakan...* — **Sebab:** apabila nama pengarang berperan sebagai subjek sebelum verba pelaporan (*menyatakan, mengungkapkan, menjelaskan*), preposisi *menurut* dihilangkan dan nama penulis ditempatkan di luar tanda kurung (`JSK-017`) (Uswati & Mardikantoro, *DiSastra* 2021, Kasus 6).
+1. **Pola:** *Menurut (Mulyana 2005:21) menyatakan bahwa konteks merupakan...* → **Perbaikan:** *Mulyana (2005:21) menyatakan bahwa konteks merupakan...* — **Sebab:** apabila nama pengarang berperan sebagai subjek sebelum verba pelaporan (*menyatakan, mengungkapkan, menjelaskan*), preposisi *menurut* dihilangkan dan nama penulis ditempatkan di luar tanda kurung (`JSK-017`) (Uswati & Mardikantoro, *DiSastra* 5(1), Kasus 6).
 
 ---
 

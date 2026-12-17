@@ -3721,7 +3721,7 @@
             "niscaya",
             "[dihapus bila penguat takperlu]"
           ],
-          "penjelasan": "Kata pastinya tergolong ragam cakapan/informal sehingga tidak selaras dengan register tulisan akademik maupun laporan resmi (Uswati & Mardikantoro, DiSastra 2021, hlm. 66).",
+          "penjelasan": "Kata pastinya tergolong ragam cakapan/informal sehingga tidak selaras dengan register tulisan akademik maupun laporan resmi (Uswati & Mardikantoro, DiSastra 5(1)).",
           "contoh_salah": "Sebagai makhluk sosial, pastinya manusia membutuhkan kerja sama dengan pihak lain.",
           "contoh_benar": "Sebagai makhluk sosial, manusia tentu membutuhkan kerja sama dengan pihak lain."
         },
@@ -3732,7 +3732,7 @@
           "saran_pengganti": [
             "Mulyana (2005) menyatakan bahwa..."
           ],
-          "penjelasan": "Jika sumber kutipan menjadi subjek kalimat aktif sebelum verba pelaporan (menyatakan, mengungkapkan, menjelaskan), preposisi menurut harus dihapus dan nama penulis diletakkan di luar tanda kurung (DiSastra 2021, Kasus 6).",
+          "penjelasan": "Jika sumber kutipan menjadi subjek kalimat aktif sebelum verba pelaporan (menyatakan, mengungkapkan, menjelaskan), preposisi menurut harus dihapus dan nama penulis diletakkan di luar tanda kurung (DiSastra 5(1), Kasus 6).",
           "contoh_salah": "Menurut (Mulyana 2005:21) menyatakan bahwa konteks merupakan latar terjadinya suatu komunikasi.",
           "contoh_benar": "Mulyana (2005:21) menyatakan bahwa konteks merupakan latar terjadinya suatu komunikasi."
         },
@@ -6159,8 +6159,8 @@
             "bentuk pasif"
           ],
           "penjelasan": "Merujuk Seri Penyuluhan Bentuk dan Pilihan Kata (hlm. 96), kita (jamak inklusif) tidak boleh menggantikan saya (tunggal) dalam ragam resmi karena menimbulkan kerancuan kejamakan.",
-          "contoh_salah": "Kemarin sewaktu Budi pulang sekolah, dia sudah berada di sini.",
-          "contoh_benar": "Kemarin sewaktu Budi pulang sekolah, dia sudah berada di sini."
+          "contoh_salah": "Dalam laporan perseorangan ini, kita menjelaskan hasil pengamatan sendiri.",
+          "contoh_benar": "Dalam laporan perseorangan ini, penulis menjelaskan hasil pengamatan sendiri."
         },
         {
           "id": "SPE-002",

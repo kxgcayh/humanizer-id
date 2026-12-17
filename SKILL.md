@@ -1,7 +1,7 @@
 ---
 name: humanizer-id
 description: "Use when editing Indonesian prose. Preserve meaning."
-version: 3.5.0
+version: 3.6.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -239,7 +239,7 @@ Repositori [kxgcayh/humanizer-id](https://github.com/kxgcayh/humanizer-id) menye
 
 ### 1. Dataset Terstruktur (`data/`)
 - **`data/kalke-indonesia.json`**: Dataset leksikon terbuka (terus bertambah; baca berkas untuk jumlah mutakhir aktif) memetakan kalke terjemahan mesin, verba ringan, retorika klise AI, tata bilangan TBBBI, dan kaidah morfologi peluluhan KTSP lengkap dengan sitasi buku/halaman.
-- **`data/glosarium-lintas-bidang.json`**: Glosarium 214 padanan istilah resmi lintas 5 bidang profesi (Teknologi, Bisnis, Linguistik, Jurnalistik, Hukum) bersumber dari **PASTI Kemendikdasmen RI** (172.931 istilah, 59 ranah) dan buku rujukan resmi.
+- **`data/glosarium-lintas-bidang.json`**: Glosarium 233 padanan istilah lintas 5 bidang profesi (Teknologi, Bisnis, Linguistik, Jurnalistik, Hukum) bersumber dari **PASTI Kemendikdasmen RI** (172.931 istilah, 59 ranah) dan buku rujukan resmi.
 - **`data/pedoman-kampus.json`**: Basis data konfigurasi format skripsi & tugas akhir untuk 18 preset (16 perguruan tinggi + 2 jurnal nasional).
 
 ### 2. Perkakas Pemindai Mandiri (`scripts/`)

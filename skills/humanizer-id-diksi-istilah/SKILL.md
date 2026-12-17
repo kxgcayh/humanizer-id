@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-diksi-istilah
 description: Use when fixing diksi, pleonasme, dan padanan istilah.
-version: 3.5.0
+version: 3.6.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -186,9 +186,9 @@ Catatan penelitian (Kobak dkk., 2025): Studi 15,1 juta abstrak PubMed membuktika
 
 ---
 
-### CJ. Ragam Cakap `pastinya` & Padanan Jurnalistik/Riset (DiSastra 2021; BRIN 2022; DE_JOURNAL 2023)
+### CJ. Ragam Cakap `pastinya` & Padanan Jurnalistik/Riset (DiSastra 5(1); BRIN 2022; DE_JOURNAL 2023)
 
-1. **Pola:** *pastinya* (di karangan ilmiah/laporan resmi) → **Perbaikan:** *tentu, niscaya*, atau hapus bila penguat mubazir — **Sebab:** ragam cakapan merusak objektif register ilmiah (`JSK-016`) (Uswati & Mardikantoro, *DiSastra* 2021, hlm. 66).
+1. **Pola:** *pastinya* (di karangan ilmiah/laporan resmi) → **Perbaikan:** *tentu, niscaya*, atau hapus bila penguat mubazir — **Sebab:** ragam cakapan merusak objektif register ilmiah (`JSK-016`) (Uswati & Mardikantoro, *DiSastra* 5(1)).
 2. **Padanan tambahan (`glosarium-lintas-bidang.json` 160 → 164):** *public figure* → **figur publik / tokoh masyarakat**; *storyteller* → **pencerita / penutur cerita**; *library research* → **penelitian kepustakaan / kajian pustaka**; *hard copy* → **salinan cetak / naskah cetak**.
 
 ---

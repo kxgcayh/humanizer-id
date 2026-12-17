@@ -12,3 +12,21 @@ python -m tools.extract_rules /tmp/mustakim.pdf --source https://repositori.keme
 Install `pypdf` in a separate maintainer environment for PDFs. Plain text and Markdown use the standard library. The extractor accepts `variant → standard` lines or standard-first two-column tables. Check each candidate against the original page. Scanned PDFs require prior OCR. An empty result does not establish that a source lacks rules.
 
 Keep downloaded materials outside the repository. Record the title, edition, URL, printed page, PDF page, rights information, and any source digest for reviewed rules. New candidates stay unreviewed until an editor checks context, confirms spelling, adds a clean counterexample, and runs the regression suite.
+
+## Update and verify
+
+Edit `data/spelling/reviewed.json` or `data/vocabulary/it.json` for fork additions. Keep the original flat JSON locations for existing consumers. The builder replaces the reserved IDE and IDK entries and records with a `pasti_id`. Edit other legacy entries under `data/` before rebuilding.
+
+```sh
+python -m tools.build_data --write
+python -m tools.validate_references
+python -m tools.validate_references --online spelling terms journals
+python scripts/benchmark.py
+python -m pytest -q tests
+```
+
+Offline checks compare packaged data, exercise the builder, reject malformed examples, check spelling conflicts, and reconcile DOIs in reference notes with the journal index. Online checks are optional and can run separately. They query only the selected public catalogues and send no manuscript text. A temporary outage or layout change requires a retry or manual inspection. Do not replace a pinned title solely to silence an error.
+
+The spelling check covers the 18 fork entries. The terminology check looks up the 19 PASTI records and their discipline. Journal verification compares the DOI and title against Crossref, with an explicit publisher check for the unresolved [KIBASP article](https://journal.ipm2kpe.or.id/index.php/KIBASP/article/view/19144). Matching metadata alone cannot prove that an article supports a rule. Many inherited rules still cite a source only in free text.
+
+For additional evaluation see the [licensed corpus](../corpus/README.md). Report changes and review their context before adding a correction.
