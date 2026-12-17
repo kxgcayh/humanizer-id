@@ -25,6 +25,7 @@ from .academic import (
     format_score_report,
 )
 from .matchers import match_custom_rules, _find_custom_rule
+from .discourse import check_discourse, rhythm
 from .protection import mask_protected
 from .policy import action, replacements
 from .readers import read_document
@@ -104,7 +105,7 @@ def _compile_word_pattern(pattern_str, case_sensitive=False):
     return re.compile(r'\b' + re.escape(pattern_str.strip()) + r'\b', flags)
 
 
-def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"):
+def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum", *, discourse=False):
     findings = []
     lines = text.splitlines()
     scan_lines = mask_protected(text, single_terms=True).splitlines()
@@ -219,6 +220,8 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
                         "kalimat": lines[line_idx - 1].strip()
                     })
 
+    if discourse:
+        findings.extend(check_discourse(text))
     for item in findings:
         item.setdefault("action", "suggest")
     return findings
@@ -246,6 +249,8 @@ def deduplicate_report_findings(findings):
             it_span = it.get("span")
             matched = None
             for ex in merged:
+                if "wacana" in (it["kategori"], ex["kategori"]):
+                    continue
                 ex_span = ex.get("span")
                 # Jika span beririsan pada baris yang sama
                 if it_span and ex_span:
@@ -458,6 +463,7 @@ def main():
         print("    --cek-sitasi     Audit konsistensi sitasi in-text vs Daftar Pustaka & et al./dkk.")
         print("    --cek-miring     Deteksi istilah Inggris/asing non-KBBI yang belum dicetak miring (*italic*)")
         print("    --cek-tanda-baca Deteksi koma konjungsi, penghubung antarkalimat, & jenjang S-1/S-2/S-3")
+        print("    --cek-wacana     Tinjau pengulangan dan acuan antarparagraf")
         print("    --score          Hitung Skor Kesiapan Akademik (0-100) & metrik panjang kalimat")
         print("    --json           Keluarkan hasil audit/sitasi/skor dalam format JSON terstruktur")
         sys.exit(0)
@@ -465,6 +471,9 @@ def main():
     args = sys.argv[1:]
 
     # Parse --fix, --write, --compact, --diff, --extract, --cek-sitasi, --cek-miring, --cek-tanda-baca, --score, --json flags
+    discourse = "--cek-wacana" in args
+    if discourse:
+        args.remove("--cek-wacana")
     do_fix = False
     write_in_place = False
     compact_mode = False
@@ -597,7 +606,7 @@ def main():
             print(f"[!] {exc}", file=sys.stderr)
             sys.exit(1)
         from .report import tulis_laporan
-        findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset)
+        findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
         report_path = tulis_laporan(findings, filepath, report_dir)
         print(f"[✓] Laporan audit bernomor ditulis: {report_path}")
         print(f"    Temuan: {len(findings)} (prioritas HIGH/MEDIUM/LOW di laporan)")
@@ -611,7 +620,7 @@ Dapat disampaikan bahwa situasi force majeure menghalangi proses deployment ke s
 Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
 ## 1.1. Latar Belakang Penelitian
         """
-        findings = audit_text(sample_text, kalke_dict, glosarium_dict, kampus_dict, preset)
+        findings = audit_text(sample_text, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
         demo_label = f"Teks Demo (Preset Kampus: {kampus_id or 'Umum'})"
         if extract_mode:
             selected, _ = filter_findings(findings, only_priorities, top_n)
@@ -663,7 +672,7 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
             print(fixed_content)
         return
 
-    findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset)
+    findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
     if extract_mode:
         selected, _ = filter_findings(findings, only_priorities, top_n)
         print(extract_problem_lines(content, selected))
@@ -671,6 +680,8 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
 
     selected, total_before = filter_findings(findings, only_priorities, top_n)
     checks = {}
+    if discourse:
+        checks["rhythm"] = rhythm(content)
     if cek_sitasi or score_mode:
         checks["citations"] = check_citations(content)
     if cek_miring:
@@ -703,7 +714,7 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
             print(format_punctuation_report(checks["punctuation_conjunctions"], filepath))
         if score_mode:
             print(format_score_report(checks["score"], filepath))
-        if compact_mode:
+        if compact_mode or discourse:
             print(format_compact_report(selected, filepath, total_before))
         return
 

@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [2.8.0] — kxgcayh fork
+
+- Add --cek-wacana, five review cues with source lines, and descriptive sentence-length statistics.
+
 ## [2.7.0] — kxgcayh fork
 
 - Segment Indonesian prose across soft wraps and abbreviations. Show score penalties and require citation review for unresolved author-year references.
