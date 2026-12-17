@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.4.0] — kxgcayh fork
+
+- Add a reproducible 931-sentence Indonesian corpus with pinned licenses and 18 separate synthetic editing controls.
+
 ## [3.3.0] — kxgcayh fork
 
 - Add 19 individually checked IT terms and PASTI IDs. Prefer complete phrases and show the glossary equivalent in italic suggestions.

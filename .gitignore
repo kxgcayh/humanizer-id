@@ -16,3 +16,6 @@ humanizer_id.egg-info/
 
 # Derived working artifacts (regenerable from books/)
 work/
+
+# Licensed third-party samples, recreated with python -m tools.corpus --download
+/corpus/local/

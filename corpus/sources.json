@@ -1,0 +1,26 @@
+[
+  {
+    "name": "GSD",
+    "revision": "50630b97c8c87b39747a5920f3e75d5e067b6997",
+    "records": 557,
+    "genre": "news, blogs",
+    "license": "CC-BY-SA-4.0",
+    "files": {
+      "README.md": "3909761ff045a1c4af21cc185e11565194f20ca8cc9692cffb29eaccd6bba85b",
+      "LICENSE.txt": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79",
+      "id_gsd-ud-test.conllu": "155171c985bc04b12aa9dfa5704fa686a9fb8182cd2d1f42c3ede828e1502e70"
+    }
+  },
+  {
+    "name": "CSUI",
+    "revision": "9ef97815ff9a5f1a3434678ad0f0770602d46856",
+    "records": 374,
+    "genre": "nonfiction, economic news",
+    "license": "CC-BY-SA-4.0",
+    "files": {
+      "README.md": "5c7cf96f097a0dc86bb434876c23763a36609b64e8954e13b16bccf9175f85a3",
+      "LICENSE.txt": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79",
+      "id_csui-ud-test.conllu": "93800d74e254437e0219240770cdc18f99003f2993b7dae717358b524c8f474d"
+    }
+  }
+]
