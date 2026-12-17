@@ -13,6 +13,12 @@ Install `pypdf` in a separate maintainer environment for PDFs. Plain text and Ma
 
 Keep downloaded materials outside the repository. Record the title, edition, URL, printed page, PDF page, rights information, and any source digest for reviewed rules. New candidates stay unreviewed until an editor checks context, confirms spelling, adds a clean counterexample, and runs the regression suite.
 
+## README artwork and counts
+
+Edit [the banner](../assets/banner-light.svg) and [the comparison](../assets/compare/before-after-light.svg) in their light desktop SVGs. Each uses two equal panels. Run `python -m tools.build_artwork --write` to regenerate the dark and mobile versions. Run the same command without `--write` to check them.
+
+The data builder updates the block between `stats:start` and `stats:end` in the README from the rule, glossary and preset data. Keep counts out of the illustrations. The offline validation and test suite catch stale counts.
+
 ## Update and verify
 
 Edit `data/spelling/reviewed.json` or `data/vocabulary/it.json` for fork additions. Keep the original flat JSON locations for existing consumers. The builder replaces the reserved IDE and IDK entries and records with a `pasti_id`. Edit other legacy entries under `data/` before rebuilding.

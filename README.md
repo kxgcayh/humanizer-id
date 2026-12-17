@@ -1,20 +1,23 @@
-<p align="center">
+<h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.webp">
-    <img src="assets/banner-light.webp" alt="Humanizer ID — panduan penyuntingan bahasa Indonesia untuk agen AI" width="100%" />
+    <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="assets/banner-dark-mobile.svg">
+    <source media="(max-width: 720px)" srcset="assets/banner-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="Humanizer ID — penyuntingan bahasa Indonesia untuk karya akademik dan profesional. Contoh suntingan meliputi Kwalitas → Kualitas, melakukan analisis → menganalisis, dan obyektif → objektif." width="100%">
   </picture>
-</p>
+</h1>
 
 <div align="center">
 
-# Humanizer ID
+<!-- stats:start -->
 
-**Panduan penyuntingan bahasa Indonesia akademik & profesional untuk agen AI**
+[**1.118** kaidah](data/kalke-indonesia.json) · [**233** istilah](data/glosarium-lintas-bidang.json) · [**21** preset](#preset-kampus)
 
-[Fork guide](FORK.md) · [Data maintenance](tools/README.md) · [Evaluation corpus](corpus/README.md) · [Original project](https://github.com/apissaj/humanizer-id)
+<!-- stats:end -->
 
-Install this fork from a checkout with `python -m pip install .`. The registry package belongs to the upstream project.
+[Panduan fork](FORK.md) · [Pemeliharaan data](tools/README.md) · [Korpus uji](corpus/README.md) · [Proyek asli](https://github.com/apissaj/humanizer-id)
+
+Untuk memasang versi ini, jalankan `python -m pip install .` dari direktori utama fork. Paket di PyPI berasal dari proyek asli.
 
 [Instalasi](#instalasi) · [Arsitektur](#arsitektur-skill) · [Mode Kerja](#mode-kerja) · [Sebelum & Sesudah](#sebelum--sesudah) · [Cheat Sheet](#lembar-sontekan-diksi--kalke) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
 
@@ -25,11 +28,18 @@ Install this fork from a checkout with `python -m pip install .`. The registry p
 
 ---
 
-**Humanizer ID** adalah buku aturan yang dibaca agen AI setiap sesi penyuntingan naskah Indonesia. Ia membersihkan kalke terjemahan mesin, nominalisasi bertumpuk, verba ringan, fragmentasi kalimat, dan pola khas keluaran LLM — lalu berhenti di situ: pembersih pola, bukan penentu gaya. Koleksi ini berisi 1.118 kaidah. Satu induk + empat belas sub-kaidah (lima strata + sembilan domain) dimuat sesuai kebutuhan naskah, plus mesin audit deterministik ber-CLI. Integritas ilmiah mengikat: nol fabrikasi data, dan ini **bukan** alat bypass detektor AI.
+**Humanizer ID** membantu penulis dan agen AI menyunting naskah bahasa Indonesia. Pemeriksa baris perintah menandai ejaan, pilihan kata, dan susunan kalimat yang perlu ditinjau. Tinjau saran perbaikan dan pastikan makna, data, serta sumber tetap akurat.
 
 ## Sebelum & Sesudah
 
-<a href="assets/compare/before-after.webp"><img src="assets/compare/before-after.webp" alt="Sebelum: draf AI dengan frasa berantakan; sesudah: kalimat lugas hasil Humanizer ID" width="100%"></a>
+<p align="center">
+  <picture>
+    <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="assets/compare/before-after-dark-mobile.svg">
+    <source media="(max-width: 720px)" srcset="assets/compare/before-after-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/compare/before-after-dark.svg">
+    <img src="assets/compare/before-after-light.svg" alt="Tim kami melakukan analisis terhadap kwalitas air sungai. Setelah disunting, kalimatnya menjadi “Tim kami menganalisis kualitas air sungai.”" width="100%">
+  </picture>
+</p>
 
 Contoh penyuntingan abstrak penelitian teknik (studi kasus lengkap di [examples/](examples/)):
 
@@ -62,7 +72,7 @@ Sejak v2.1.0 panduan editorial dipecah agar hemat konteks agen: induk dimuat dul
 | [skills/humanizer-id-ejaan-morfologi](skills/humanizer-id-ejaan-morfologi/SKILL.md) | 22 blok: EYD V lengkap, PUEBI, peluluhan fonem, gabungan kata, unsur serapan | Naskah ejaan/imbuhan |
 | [skills/humanizer-id-diksi-istilah](skills/humanizer-id-diksi-istilah/SKILL.md) | 14 blok: pilihan kata, peristilahan PUPI, padanan lintas bidang | Naskah istilah teknis |
 | [skills/humanizer-id-naskah-resmi](skills/humanizer-id-naskah-resmi/SKILL.md) | 6 blok: bahasa pewara, surat dinas, metadata jurnal | Naskah resmi/dinas |
-| [skills/humanizer-id-skripsi-kampus](skills/humanizer-id-skripsi-kampus/SKILL.md) | 3 blok: peta 21 preset kampus, kesalahan empiris skripsi, Simpulan vs Saran | Skripsi/tesis/proposal |
+| [skills/humanizer-id-skripsi-kampus](skills/humanizer-id-skripsi-kampus/SKILL.md) | 3 blok: peta preset kampus, kesalahan empiris skripsi, Simpulan vs Saran | Skripsi/tesis/proposal |
 | [skills/humanizer-id-bisnis-korporat](skills/humanizer-id-bisnis-korporat/SKILL.md) | 4 blok: prinsip KISS, surat 5W1H, siaran pers piramida terbalik, jargon bisnis | Memo/proposal/bisnis |
 | [skills/humanizer-id-jurnalistik-media](skills/humanizer-id-jurnalistik-media/SKILL.md) | 4 blok: 7 sifat pers, ekonomi kata Tempo, batas <=20 kata/kalimat, artikel opini | Berita/opini/rilis |
 | [skills/humanizer-id-hukum-regulasi](skills/humanizer-id-hukum-regulasi/SKILL.md) | 3 blok: zona terlarang kontrak/pasal, anti-multimakna, klaim produk realistis | Hukum/regulasi/klaim |
@@ -212,9 +222,9 @@ Catatan di [references/](references/) memuat sumber dan contoh pemakaian. Sebagi
 
 Dataset terbuka di [data/](data/):
 
-- [data/kalke-indonesia.json](data/kalke-indonesia.json) - 1.118 entri leksikon kalke, verba ringan, pola antisipatif & *WP:AISIGNS*, kaidah morfologi EYD V.
-- [data/glosarium-lintas-bidang.json](data/glosarium-lintas-bidang.json) - 233 padanan istilah baku (Teknologi 90, Bisnis 67, Linguistik 27, Jurnalistik 28, Hukum 21).
-- [data/pedoman-kampus.json](data/pedoman-kampus.json) - 21 preset (17 perguruan tinggi + 2 jurnal nasional).
+- [data/kalke-indonesia.json](data/kalke-indonesia.json) - leksikon kalke, verba ringan, pola antisipatif & *WP:AISIGNS*, kaidah morfologi EYD V.
+- [data/glosarium-lintas-bidang.json](data/glosarium-lintas-bidang.json) - padanan istilah baku untuk bidang teknologi, bisnis, linguistik, jurnalistik, dan hukum.
+- [data/pedoman-kampus.json](data/pedoman-kampus.json) - preset untuk perguruan tinggi dan jurnal nasional.
 
 ## Preset Kampus
 
@@ -279,7 +289,7 @@ Bukan. Humanizer ID membersihkan pola tulisan AI agar terbaca manusiawi dan prof
 Ya. CLI auditor 100% pustaka standar Python tanpa dependensi; seluruh kaidah tersimpan lokal di data/ dan references/.
 
 **Apa bedanya dengan alat penyunting naskah AI generik?**
-Humanizer ID memuat 1.118 kaidah bahasa Indonesia.
+Anda dapat menelusuri kode temuan leksikal di [leksikon](data/kalke-indonesia.json) untuk melihat alasan dan contoh perbaikannya.
 
 **Apa itu sub-kaidah (skill)?**
 Folder berisi SKILL.md yang memperdalam satu ranah (ejaan, sintaksis, diksi, wacana, naskah resmi). Sub-kaidah merujuk kaidah induk lewat ID (mis. TBB-021) dan tidak pernah menduplikasinya - menambah satu tak mengubah induk.

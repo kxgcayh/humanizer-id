@@ -46,9 +46,40 @@ def glossary():
     return data
 
 
+def readme_stats(text, rules, terms, presets):
+    start, end = "<!-- stats:start -->", "<!-- stats:end -->"
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        raise ValueError("Expected one stats block in README.md")
+    counts = (
+        (rules, "kaidah", "data/kalke-indonesia.json"),
+        (terms, "istilah", "data/glosarium-lintas-bidang.json"),
+        (presets, "preset", "#preset-kampus"),
+    )
+    links = []
+    for count, label, url in counts:
+        number = f"{count:,}".replace(",", ".")
+        links.append(f"[**{number}** {label}]({url})")
+    prefix, suffix = text.split(start)[0], text.split(end)[1]
+    return f"{prefix}{start}\n\n{' · '.join(links)}\n\n{end}{suffix}"
+
+
 def build(check=True):
-    datasets = {"kalke-indonesia.json": spelling(), "glosarium-lintas-bidang.json": glossary()}
+    rules, terms = spelling(), glossary()
+    datasets = {"kalke-indonesia.json": rules, "glosarium-lintas-bidang.json": terms}
+    readme = ROOT / "README.md"
+    current = readme.read_text(encoding="utf-8")
+    updated = readme_stats(
+        current,
+        rules["total_entri"],
+        sum(len(domain["istilah"]) for domain in terms["bidang"].values()),
+        len(read("pedoman-kampus.json")["kampus"]),
+    )
     stale = []
+    if current != updated:
+        if check:
+            stale.append(str(readme))
+        else:
+            readme.write_text(updated, encoding="utf-8")
     for filename, data in datasets.items():
         raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
         for directory in [DATA, ROOT / "humanizer_id/data"]:

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 912" width="800" height="912" role="img" aria-labelledby="title desc">
+  <title id="title">Humanizer ID</title>
+  <desc id="desc">Penyuntingan bahasa Indonesia untuk karya akademik dan profesional. Kwalitas menjadi Kualitas, melakukan analisis menjadi menganalisis, dan obyektif menjadi objektif.</desc>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif }
+    .sans { font-family: Arial, Helvetica, sans-serif }
+    .ink { fill: #faf7f0 }
+    .paper { fill: #191a20 }
+    .red { fill: #ff7983 }
+    .panel { fill: #941c33 }
+    .pen { fill: none; stroke: #ff7983; stroke-linecap: round; stroke-linejoin: round }
+    .edit { fill: none; stroke: #fff8e9; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <g id="masthead">
+    <rect class="paper" width="800" height="456" />
+    <!-- A fountain pen nib, with the paper showing through the slit. -->
+    <g transform="translate(65 53)" class="red">
+      <path d="M0 51 12 16 39 9 53 23 46 50 11 62 27 35a6 6 0 1 0-4-3L0 51Z" transform="rotate(12 26 33)" />
+      <path d="M43 1h16v22H43Z" transform="rotate(-33 51 12)" />
+    </g>
+    <path class="pen" stroke-width="2" d="M153 86H734" />
+    <text class="ink" x="59" y="235" font-weight="bold" font-size="97" letter-spacing="-3" textLength="541" lengthAdjust="spacingAndGlyphs">Humanizer</text>
+    <text class="red" x="619" y="235" font-style="italic" font-size="110" letter-spacing="-4" textLength="116" lengthAdjust="spacingAndGlyphs">ID</text>
+    <path class="red" d="M617 251Q679 239 742 246L737 251Q685 248 616 257Z" />
+    <g class="ink" font-size="36">
+      <text class="sans" x="65" y="321" textLength="612" lengthAdjust="spacingAndGlyphs">Penyuntingan bahasa Indonesia untuk</text>
+      <text class="sans" x="65" y="370" textLength="518" lengthAdjust="spacingAndGlyphs">karya akademik dan profesional.</text>
+    </g>
+  </g>
+  <g id="examples" transform="translate(0 456)">
+    <rect class="panel" width="800" height="456" />
+    <g fill="#fff8e9">
+      <g font-size="23" font-weight="bold" letter-spacing="4">
+        <text class="sans" x="58" y="89">DRAF</text>
+        <text class="sans" x="474" y="89">SUNTINGAN</text>
+      </g>
+      <g font-size="38">
+        <text x="58" y="175" textLength="145" lengthAdjust="spacingAndGlyphs">Kwalitas</text>
+        <text x="58" y="276" textLength="317" lengthAdjust="spacingAndGlyphs">melakukan analisis</text>
+        <text x="58" y="377" textLength="136" lengthAdjust="spacingAndGlyphs">obyektif</text>
+      </g>
+      <g font-size="44" font-style="italic">
+        <text x="474" y="175" textLength="166" lengthAdjust="spacingAndGlyphs">Kualitas</text>
+        <text x="474" y="276" textLength="264" lengthAdjust="spacingAndGlyphs">menganalisis</text>
+        <text x="474" y="377" textLength="148" lengthAdjust="spacingAndGlyphs">objektif</text>
+      </g>
+    </g>
+    <path stroke="#fff8e9" stroke-opacity=".38" fill="none" d="M58 112H742M58 213H742M58 314H742" />
+    <g class="edit">
+      <path style="stroke:#ffc0ad;stroke-width:2.6" d="M54 165Q134 161 209 162M54 266Q215 260 384 264M54 367Q114 363 201 364" />
+      <path d="M405 165Q427 153 449 161M437 149 451 161 435 169M405 266Q425 256 449 262M437 251 451 262 436 271M405 367Q427 355 449 363M437 352 451 363 435 371" />
+    </g>
+  </g>
+</svg>

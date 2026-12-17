@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 744" width="800" height="744" role="img" aria-labelledby="title desc">
+  <title id="title">Sebelum dan sesudah penyuntingan</title>
+  <desc id="desc">Tim kami melakukan analisis terhadap kwalitas air sungai. Setelah disunting, kalimatnya menjadi “Tim kami menganalisis kualitas air sungai.”</desc>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif }
+    .label { font: bold 24px Arial, Helvetica, sans-serif; letter-spacing: 4px }
+    .ink { fill: #201d1a }
+    .paper { fill: #faf7f0 }
+    .red { fill: #bd2134 }
+    .pen { fill: none; stroke: #bd2134; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <g id="before">
+    <rect class="paper" width="800" height="372" />
+    <text class="label ink" x="62" y="80">SEBELUM</text>
+    <path class="ink" opacity=".35" d="M62 108H738V110H62Z" />
+    <g class="ink" font-size="48">
+      <text x="62" y="187" textLength="450" lengthAdjust="spacingAndGlyphs">Tim kami melakukan</text>
+      <text x="62" y="249" textLength="549" lengthAdjust="spacingAndGlyphs">analisis terhadap kwalitas</text>
+      <text x="62" y="311" textLength="222" lengthAdjust="spacingAndGlyphs">air sungai.</text>
+    </g>
+    <path class="pen" d="M271 173Q401 167 518 172M60 235Q250 229 423 233M441 235Q521 230 616 232" />
+  </g>
+  <g id="after" transform="translate(0 372)">
+    <rect class="paper" width="800" height="372" />
+    <rect id="divider" class="red" width="800" height="6" />
+    <text class="label red" x="62" y="80">SESUDAH</text>
+    <path class="red" d="M62 108H738V110H62Z" />
+    <path class="pen" style="stroke-width:6" d="M682 64Q690 67 699 81Q717 54 740 42" />
+    <g class="ink" font-size="48">
+      <text x="62" y="187" textLength="494" lengthAdjust="spacingAndGlyphs">Tim kami menganalisis</text>
+      <text x="62" y="249" textLength="400" lengthAdjust="spacingAndGlyphs">kualitas air sungai.</text>
+    </g>
+    <path class="pen" d="M271 200Q391 193 555 197M62 262Q140 256 224 259" />
+  </g>
+</svg>
