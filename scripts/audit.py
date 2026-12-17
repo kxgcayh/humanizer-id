@@ -2,7 +2,7 @@
 """Skrip CLI untuk memeriksa teks bahasa Indonesia terhadap kaidah kalke,
 verba ringan, istilah asing yang belum dibakukan, dan gaya klise AI.
 
-Repositori: https://github.com/apissaj/humanizer-id
+Repositori: https://github.com/kxgcayh/humanizer-id
 
 Penggunaan:
     python scripts/audit.py <path_ke_file.md>

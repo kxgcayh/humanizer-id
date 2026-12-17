@@ -8,11 +8,11 @@ _MARKERS = {
     "quantities": re.compile(
         r"(?:(?:[<>≤≥=±]|[<>]=|Rp)\s*)?[+-]?\d+(?:[.,]\d+)*"
         r"(?:[ \t]*(?:%|°[CF]|(?:kg|mg|g|mm|cm|km|m|ml|L|ms|s|Hz|MHz|GB|MB|Mbps|"
-        r"detik|menit|jam|hari|bulan|tahun|persen|orang|sampel|juta|miliar)\b))?"
+        r"detik|menit|jam|hari|bulan|tahun|persen|orang|sampel|juta|miliar|milyar|triliun|trilyun)\b))?"
     ),
     "negation": re.compile(r"\b(?:tidak|tak|bukan|belum|tanpa|jangan|kecuali)\b", re.I),
     "modality": re.compile(
-        r"\b(?:dapat|mungkin|bisa|cenderung|diperkirakan|diharapkan|berpotensi|"
+        r"\b(?:dapat|mungkin|bisa|cende?rung|diperkirakan|diharapkan|berpotensi|"
         r"diduga|kemungkinan|terbukti|membuktikan|pasti|harus|wajib|sebaiknya|akan)\b", re.I
     ),
     "quotes": _QUOTES,
@@ -23,12 +23,24 @@ _MARKERS = {
 }
 
 
+def _markers(pattern, text, category):
+    values = []
+    for match in pattern.finditer(text):
+        token = match[0]
+        if category == "modality":
+            token = token.casefold().replace("cendrung", "cenderung")
+        if category == "quantities":
+            token = token.replace("milyar", "miliar").replace("trilyun", "triliun")
+        values.append(token)
+    return values
+
+
 def compare_texts(original, revision):
     """Compare ordered occurrences, retaining duplicates."""
     changes = []
     for category, pattern in _MARKERS.items():
-        before = [m[0] for m in pattern.finditer(original)]
-        after = [m[0] for m in pattern.finditer(revision)]
+        before = _markers(pattern, original, category)
+        after = _markers(pattern, revision, category)
         if before != after:
             changes.append({"category": category, "before": before, "after": after})
     return {"needs_review": bool(changes), "changes": changes}

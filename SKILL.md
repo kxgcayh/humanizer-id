@@ -1,7 +1,7 @@
 ---
 name: humanizer-id
 description: "Use when editing Indonesian prose. Preserve meaning."
-version: 2.9.0
+version: 3.0.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -9,7 +9,7 @@ metadata:
   hermes:
     tags: [writing, editing, bahasa-indonesia, akademik, nlp]
     category: creative
-    homepage: https://github.com/apissaj/humanizer-id
+    homepage: https://github.com/kxgcayh/humanizer-id
 ---
 
 # Humanizer ID
@@ -17,6 +17,12 @@ metadata:
 Panduan penyuntingan bahasa Indonesia akademik dan profesional tingkat lanjut: membersihkan kalke terjemahan mesin, memangkas verba ringan, meniadakan ilusi keterhubungan logis semu, menata ritme kalimat, dan menjaga integritas fakta ilmiah tanpa manipulasi detektor statistik.
 
 ---
+
+## Fork 3.0 review workflow
+
+Choose `--profile academic`, `essay`, `business` or `proofread` to match the draft. Use `python scripts/audit.py revised.md --profile academic --compare original.md --json` after editing when an original is available. Check the comparison, missing citations and flagged line numbers before delivery. Confirm names, attribution and meaning manually. The numeric score is an editing aid.
+
+Only `autofix` entries qualify for a preview with `--fix --diff`. Leave `suggest` and `review` entries to editorial judgment. Keep the original intact during a numbered audit. For the full procedure see [the fork guide](FORK.md).
 
 ## Cara Memakai Skill Ini
 
@@ -229,7 +235,7 @@ Verifikasi seluruh butir ini sebelum menyerahkan hasil (**jangan cetak daftar ce
 
 ## Tooling & Aset Pendukung
 
-Repositori [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id) menyediakan berkas perkakas, dataset terstruktur, dan dokumentasi rujukan resmi terintegrasi:
+Repositori [kxgcayh/humanizer-id](https://github.com/kxgcayh/humanizer-id) menyediakan berkas perkakas, dataset terstruktur, dan dokumentasi rujukan resmi terintegrasi:
 
 ### 1. Dataset Terstruktur (`data/`)
 - **`data/kalke-indonesia.json`**: Dataset leksikon terbuka (terus bertambah; baca berkas untuk jumlah mutakhir aktif) memetakan kalke terjemahan mesin, verba ringan, retorika klise AI, tata bilangan TBBBI, dan kaidah morfologi peluluhan KTSP lengkap dengan sitasi buku/halaman.

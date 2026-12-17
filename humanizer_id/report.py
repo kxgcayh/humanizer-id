@@ -9,7 +9,7 @@ Dengan NNN naik berurutan. Laporan adalah MODE AFTER: naskah TIDAK diubah
 oleh agen - setiap temuan dibahasakan saran, dinomori, dan diberi prioritas
 (HIGH/MEDIUM/LOW) agar pengguna bisa memilih nomor yang disetujui saja.
 
-Repositori: https://github.com/apissaj/humanizer-id
+Repositori: https://github.com/kxgcayh/humanizer-id
 """
 
 import datetime
@@ -114,6 +114,7 @@ def render_laporan(items: list, berkas_sumber: str, tanggal: str = None) -> str:
         baris += [
             f"## [{nomor}] {prioritas} - {it['id']} ({kat_label})",
             "",
+            f"- Tindakan: {it.get('action', 'suggest')}",
             f"- Baris: {it['baris']}",
             f"- Pola terdeteksi: \"{it['pola']}\"",
             f"- Saran perbaikan: {saran_ringkas(it)}",
@@ -125,7 +126,7 @@ def render_laporan(items: list, berkas_sumber: str, tanggal: str = None) -> str:
 
 
 def tulis_laporan(items: list, berkas_sumber: str, direktori: str = "humanizer",
-                  tanggal: str = None) -> str:
+                  tanggal: str = None, *, summary: str = "") -> str:
     """Tulis laporan audit ke `direktori/audit-NNN-YYYY-MM-DD.md`.
 
     Mengembalikan path berkas yang ditulis.
@@ -134,6 +135,8 @@ def tulis_laporan(items: list, berkas_sumber: str, direktori: str = "humanizer",
     os.makedirs(direktori, exist_ok=True)
     nomor = nomor_laporan_berikutnya(direktori)
     path = os.path.join(direktori, f"audit-{nomor:03d}-{tanggal}.md")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "x", encoding="utf-8") as f:
         f.write(render_laporan(items, berkas_sumber, tanggal))
+        if summary:
+            f.write("\n## Pemeriksaan tambahan\n\n" + summary + "\n")
     return path

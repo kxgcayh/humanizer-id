@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-REPO_URL = "https://github.com/apissaj/humanizer-id.git"
+REPO_URL = "https://github.com/kxgcayh/humanizer-id.git"
 
 # nama target -> (path dasar, nama folder skill)
 TARGETS = {
@@ -78,6 +78,7 @@ def install(eksplisit_target=None, sumber_eksplisit=None, dengan_referensi=False
 
     komponen = [
         ("SKILL.md", "SKILL.md"),
+        ("FORK.md", "FORK.md"),
         ("skills", "skills"),
         ("scripts", "scripts"),
         ("humanizer_id", "humanizer_id"),

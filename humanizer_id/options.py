@@ -44,8 +44,10 @@ def parse_options(args, presets):
             parser.error("--only menerima HIGH, MEDIUM, LOW.")
     if (options.write or options.diff) and not options.fix:
         parser.error("--write dan --diff memerlukan --fix.")
-    if (options.json or options.compare) and (options.fix or options.report or options.extract or options.demo):
+    if (options.json and options.report) or ((options.json or options.compare) and (options.fix or options.extract or options.demo)):
         parser.error("--json dan --compare hanya tersedia untuk audit berkas.")
+    if options.fix and any(getattr(options, key) for key in PROFILES["academic"].checks):
+        parser.error("Jalankan pemeriksaan terpisah dari --fix.")
     if options.profile:
         profile = PROFILES[options.profile]
         options.preset = options.preset or profile.preset

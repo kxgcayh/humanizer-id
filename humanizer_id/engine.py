@@ -2,7 +2,7 @@
 """
 Humanizer ID - Skrip Pemindai Kalke, Verba Ringan, & Istilah Lintas Bidang
 Lisensi: MIT | Penulis: Hafizh Muzani (apissaj)
-Repositori: https://github.com/apissaj/humanizer-id
+Repositori: https://github.com/kxgcayh/humanizer-id
 
 Penggunaan:
     python scripts/audit.py <path_ke_file.md>
@@ -25,13 +25,13 @@ from .academic import (
     format_score_report,
 )
 from .matchers import match_custom_rules, _find_custom_rule
-from .options import parse_options
+from .options import parse_options, PROFILES
 from .integrity import compare_texts, format_comparison
 from .discourse import check_discourse, rhythm
 from .protection import mask_protected
 from .policy import action, replacements
 from .readers import read_document
-from .report import URUT_PRIORITAS, klasifikasi_prioritas
+from .report import URUT_PRIORITAS, klasifikasi_prioritas, tulis_laporan
 
 # Pengecualian kaidah per preset domain (audit terfokus)
 # 'umum' = tanpa pengecualian (backward-compatible, seluruh kaidah aktif)
@@ -110,8 +110,8 @@ def _compile_word_pattern(pattern_str, case_sensitive=False):
 def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum", *, discourse=False):
     findings = []
     lines = text.splitlines()
-    scan_lines = mask_protected(text, single_terms=True).splitlines()
     editable = mask_protected(text).splitlines()
+    scan_lines = mask_protected(text, single_terms=True).splitlines() if "'" in text else editable
 
     # Pre-resolve exclusions and compiled regex scanners once per audit call
     excluded_ids = PRESET_EXCLUSIONS.get(str(preset).lower(), set())
@@ -191,7 +191,7 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
                     "saran": entry["saran_pengganti"],
                     "penjelasan": entry["penjelasan"],
                     "kalimat": lines[line_idx - 1].strip(),
-                    "action": (action(entry, m[0]) if editable[line_idx-1].strip()[slice(*span)] == m[0] else "review"),
+                    "action": (action(entry, m[0]) if editable[line_idx - 1].strip()[slice(*span)] == m[0] else "review"),
                     "span": span
                 })
 
@@ -314,7 +314,7 @@ def fix_text(content, kalke_dict, glosarium_dict=None, kampus_dict=None, preset=
                 target, rule = mapping[original.lower()]
                 if original.isupper():
                     target = target.upper()
-                elif original[0].isupper():
+                elif original[0].isupper() and original[1:] == original[1:].lower():
                     target = target.capitalize()
                 elif not original.islower():
                     continue
@@ -439,6 +439,68 @@ def print_report(findings, filename=""):
     print(f"Total temuan: {len(findings)} indikasi pola yang perlu ditinjau.")
     print("=" * 72)
 
+def review_text(text, *, profile=None, preset=None, original=None, checks=(),
+                data=None, only=None, top=None):
+    """Run a read-only review. Filters affect display only, never the score."""
+    from . import __version__
+    if profile is not None and profile not in PROFILES:
+        raise ValueError(f"Unknown profile: {profile}")
+    preset = preset or (PROFILES[profile].preset if profile else "umum")
+    if preset not in PRESET_EXCLUSIONS:
+        raise ValueError(f"Unknown preset: {preset}")
+    enabled = set(checks)
+    if profile:
+        enabled.update(PROFILES[profile].checks)
+    unknown = enabled.difference(PROFILES["academic"].checks)
+    if unknown:
+        raise ValueError(f"Unknown checks: {sorted(unknown)}")
+    kalke, glossary, campus = data if data is not None else load_data()
+    findings = audit_text(text, kalke, glossary, campus, preset, discourse="cek_wacana" in enabled)
+    selected, total = filter_findings(findings, only, top)
+    result = {
+        "schema_version": 1, "version": __version__, "preset": preset, "profile": profile,
+        "total_findings": total, "shown_findings": len(selected), "findings": selected,
+    }
+    if original is not None:
+        result["comparison"] = compare_texts(original, text)
+    if "cek_wacana" in enabled:
+        result["rhythm"] = rhythm(text)
+    if {"cek_sitasi", "score"} & enabled:
+        result["citations"] = check_citations(text)
+    if "cek_miring" in enabled:
+        result["italic_foreign"] = check_italic_foreign(text, glossary)
+    if "cek_tanda_baca" in enabled:
+        result["punctuation_conjunctions"] = check_punctuation_conjunctions(text)
+    for key in ("italic_foreign", "punctuation_conjunctions"):
+        for item in result.get(key, []):
+            item["action"] = "suggest"
+    if "score" in enabled:
+        result["score"] = compute_readiness_score(
+            text, deduplicate_report_findings(findings), citations=result["citations"],
+            italic=result.get("italic_foreign", ()), punctuation=result.get("punctuation_conjunctions", ()),
+        )
+        if result.get("comparison", {}).get("needs_review"):
+            result["score"]["grade"] = "PERIKSA PERUBAHAN MAKNA"
+    return result
+
+
+def _format_checks(result, filename):
+    sections = []
+    if "comparison" in result:
+        sections.append(format_comparison(result["comparison"]))
+    for key, formatter in (("citations", format_citation_report),
+                           ("italic_foreign", format_italic_report),
+                           ("punctuation_conjunctions", format_punctuation_report),
+                           ("score", format_score_report)):
+        if key in result:
+            sections.append(formatter(result[key], filename))
+    if "rhythm" in result:
+        r = result["rhythm"]
+        sections.append(f"Paragraf: {r['paragraphs']} | Panjang kalimat: "
+                        f"{r['sentence_words_min']}–{r['sentence_words_max']} kata")
+    return "\n\n".join(sections)
+
+
 def main():
     # Konsol Windows (cp1252) tidak selalu bisa mencetak panah dan simbol laporan;
     # paksa UTF-8 agar audit tidak gagal di tengah jalan saat menemukan kaidah.
@@ -448,6 +510,10 @@ def main():
         except (AttributeError, ValueError):
             pass
 
+    if sys.argv[1:] == ["--version"]:
+        from . import __version__
+        print(__version__)
+        return
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print(__doc__)
         print("Pilihan tambahan:")
@@ -480,8 +546,6 @@ def main():
     filepath = options.file
     only_priorities, top_n = options.only, options.top
     discourse = options.cek_wacana
-    cek_sitasi, cek_miring = options.cek_sitasi, options.cek_miring
-    cek_tanda_baca, score_mode = options.cek_tanda_baca, options.score
     compact_mode = options.compact
 
     try:
@@ -489,22 +553,6 @@ def main():
     except FileNotFoundError as exc:
         print(f"[!] {exc}", file=sys.stderr)
         sys.exit(2)
-
-    if options.report:
-        if not os.path.exists(filepath):
-            print(f"[!] Berkas tidak ditemukan: {filepath}", file=sys.stderr)
-            sys.exit(1)
-        try:
-            content, _doc_type = read_document(filepath)
-        except ValueError as exc:
-            print(f"[!] {exc}", file=sys.stderr)
-            sys.exit(1)
-        from .report import tulis_laporan
-        findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
-        report_path = tulis_laporan(findings, filepath, "humanizer")
-        print(f"[✓] Laporan audit bernomor ditulis: {report_path}")
-        print(f"    Temuan: {len(findings)} (prioritas HIGH/MEDIUM/LOW di laporan)")
-        return
 
     if options.demo:
         sample_text = """
@@ -536,7 +584,7 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
 
     try:
         content, doc_type = read_document(filepath)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         print(f"[!] {exc}", file=sys.stderr)
         sys.exit(1)
 
@@ -551,8 +599,9 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
         if options.write:
             if compare_texts(content, fixed_content)["needs_review"]:
                 sys.exit("Penanda makna berubah. Tinjau hasil --fix --diff sebelum menyunting.")
-            with open(filepath, "w", encoding="utf-8", newline="") as f:
-                f.write(fixed_content)
+            if fix_count:
+                with open(filepath, "w", encoding="utf-8", newline="") as f:
+                    f.write(fixed_content)
             print(f"[✓] Berhasil memperbaiki {fix_count} temuan langsung pada berkas: {filepath}")
             if options.diff:
                 print(format_fix_diff(fix_log, filepath))
@@ -563,68 +612,43 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
             print(fixed_content)
         return
 
-    findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
-    if options.extract:
-        selected, _ = filter_findings(findings, only_priorities, top_n)
-        print(extract_problem_lines(content, selected))
-        return
-
-    selected, total_before = filter_findings(findings, only_priorities, top_n)
-    checks = {"preset": preset, "profile": options.profile}
+    original = None
     if options.compare:
         try:
             original, _ = read_document(options.compare)
         except (ValueError, OSError) as exc:
             sys.exit(str(exc))
-        checks["comparison"] = compare_texts(original, content)
-    if discourse:
-        checks["rhythm"] = rhythm(content)
-    if cek_sitasi or score_mode:
-        checks["citations"] = check_citations(content)
-    if cek_miring:
-        checks["italic_foreign"] = check_italic_foreign(content, glosarium_dict)
-    if cek_tanda_baca:
-        checks["punctuation_conjunctions"] = check_punctuation_conjunctions(content)
-    if score_mode:
-        checks["score"] = compute_readiness_score(
-            content, deduplicate_report_findings(findings), citations=checks["citations"],
-            italic=checks.get("italic_foreign", ()), punctuation=checks.get("punctuation_conjunctions", ()),
-        )
-    if options.compare and checks["comparison"]["needs_review"] and score_mode:
-        checks["score"]["grade"] = "PERIKSA PERUBAHAN MAKNA"
+    result = review_text(
+        content, profile=options.profile, preset=preset, original=original,
+        data=(kalke_dict, glosarium_dict, kampus_dict),
+        checks=[key for key in PROFILES["academic"].checks if getattr(options, key)],
+        only=only_priorities, top=top_n,
+    )
+    selected = result["findings"]
+    total_before = result["total_findings"]
     if options.json:
-        payload = {
-            "file": filepath,
-            "doc_type": doc_type,
-            "total_findings": total_before,
-            "shown_findings": len(selected),
-            "findings": selected,
-        }
-        payload.update(checks)
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        print(json.dumps({"file": filepath, "doc_type": doc_type, **result}, ensure_ascii=False, indent=2))
         return
-
-    if options.compare:
-        print(format_comparison(checks["comparison"]))
-    if cek_sitasi or cek_miring or cek_tanda_baca or score_mode:
-        if cek_sitasi:
-            print(format_citation_report(checks["citations"], filepath))
-        if cek_miring:
-            print(format_italic_report(checks["italic_foreign"], filepath))
-        if cek_tanda_baca:
-            print(format_punctuation_report(checks["punctuation_conjunctions"], filepath))
-        if score_mode:
-            print(format_score_report(checks["score"], filepath))
-        if compact_mode or discourse:
-            print(format_compact_report(selected, filepath, total_before))
+    if options.extract:
+        print(extract_problem_lines(content, selected))
         return
-
-    if compact_mode:
+    summary = _format_checks(result, filepath)
+    if options.report:
+        path = tulis_laporan(selected, filepath, summary=summary)
+        print(f"[✓] Laporan audit bernomor ditulis: {path}")
+        print(f"    Temuan: {len(selected)} dari {total_before}")
+        return
+    if summary:
+        print(summary)
+    if summary and not (compact_mode or discourse or options.compare):
+        return
+    if compact_mode or summary:
         print(format_compact_report(selected, filepath, total_before))
     else:
         print_report(selected, filepath)
         if total_before > len(selected):
             print(f"(+{total_before - len(selected)} temuan lain disembunyikan oleh filter --only/--top)")
+
 
 if __name__ == "__main__":
     main()

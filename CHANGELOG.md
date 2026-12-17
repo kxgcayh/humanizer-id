@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.0.0] — kxgcayh fork
+
+- Share a versioned review result across the Python API, CLI and numbered reports. Add a reproducible safety benchmark and install skills from this fork.
+
 ## [2.9.0] — kxgcayh fork
 
 - Compare ordered quantities, negation, modality, references, quotes and links. Add proofread, academic, essay and business profiles and guard in-place writes.

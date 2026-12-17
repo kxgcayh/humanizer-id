@@ -1,10 +1,3 @@
-## kxgcayh fork
-
-This fork tracks [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id).
-Install this checkout with `python -m pip install .`. The upstream registry packages and badges below refer to the original project.
-
-Preview `--fix --diff` before using `--fix --write`. Only explicitly reviewed spelling and grammar pairs can change. The scanner protects quoted passages, code fences, inline code, links, and bibliography sections. Single-quoted terms can still appear for review. Check proper names and specialist vocabulary manually.
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
@@ -19,14 +12,13 @@ Preview `--fix --diff` before using `--fix --write`. Only explicitly reviewed sp
 
 **Panduan penyuntingan bahasa Indonesia akademik & profesional untuk agen AI**
 
-<code>pip install humanizer-id</code>
+[Fork guide](FORK.md) · [Original project](https://github.com/apissaj/humanizer-id)
+
+Install this fork from a checkout with `python -m pip install .`. The registry package belongs to the upstream project.
 
 [Instalasi](#instalasi) · [Arsitektur](#arsitektur-skill) · [Mode Kerja](#mode-kerja) · [Sebelum & Sesudah](#sebelum--sesudah) · [Cheat Sheet](#lembar-sontekan-diksi--kalke) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
 
-[![CI](https://github.com/apissaj/humanizer-id/actions/workflows/ci.yml/badge.svg)](https://github.com/apissaj/humanizer-id/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/badge/PyPI-humanizer--id-3775A9?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/humanizer-id/)
-[![Release](https://img.shields.io/github/v/release/apissaj/humanizer-id?style=flat-square)](https://github.com/apissaj/humanizer-id/releases)
-[![skills.sh](https://skills.sh/b/apissaj/humanizer-id?style=flat-square)](https://skills.sh/apissaj/humanizer-id)
+[![CI](https://github.com/kxgcayh/humanizer-id/actions/workflows/ci.yml/badge.svg)](https://github.com/kxgcayh/humanizer-id/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 
 </div>
@@ -99,10 +91,12 @@ Laporan tersimpan di `humanizer/audit-001-YYYY-MM-DD.md` (nomor naik otomatis, t
 
 ## Instalasi
 
-### Paket Python (PyPI)
+### Python 3.10+
 
 ```bash
-pip install humanizer-id
+git clone https://github.com/kxgcayh/humanizer-id.git
+cd humanizer-id
+python -m pip install .
 ```
 
 ```bash
@@ -134,15 +128,7 @@ for f in findings:
 
 ### AI Coding Agents
 
-#### skills.sh (rekomendasi)
-
-Humanizer ID terdaftar di [skills.sh](https://skills.sh/apissaj/humanizer-id), direktori terbuka skill agen:
-
-```bash
-npx skills add apissaj/humanizer-id
-```
-
-#### Installer paket (alternatif)
+#### Installer paket
 
 Bila paket Python sudah terpasang, satu perintah memasang skill ke semua agen AI terdeteksi (Hermes Agent, Claude Code, Google Antigravity):
 
@@ -160,16 +146,16 @@ Opsi: `--target hermes|claude|antigravity` (pilih satu), `--with-references` (se
 ```bash
 # Hermes Agent
 mkdir -p ~/.hermes/skills/creative/humanizer-id
-git clone https://github.com/apissaj/humanizer-id.git /tmp/humanizer-id
+git clone https://github.com/kxgcayh/humanizer-id.git /tmp/humanizer-id
 cp /tmp/humanizer-id/SKILL.md ~/.hermes/skills/creative/humanizer-id/
 cp -r /tmp/humanizer-id/skills/ ~/.hermes/skills/creative/humanizer-id/skills/
 cp -r /tmp/humanizer-id/scripts/ /tmp/humanizer-id/humanizer_id/ /tmp/humanizer-id/data/ ~/.hermes/skills/creative/humanizer-id/
 
 # Claude Code
-git clone https://github.com/apissaj/humanizer-id.git ~/.claude/skills/humanizer-id
+git clone https://github.com/kxgcayh/humanizer-id.git ~/.claude/skills/humanizer-id
 
 # Google Antigravity (global)
-git clone https://github.com/apissaj/humanizer-id.git ~/.gemini/config/skills/humanizer-id
+git clone https://github.com/kxgcayh/humanizer-id.git ~/.gemini/config/skills/humanizer-id
 ```
 
 </details>

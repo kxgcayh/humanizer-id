@@ -7,7 +7,7 @@ BIB_HEADING = re.compile(
 )
 _FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 _INLINE = re.compile(
-    r"(?P<ticks>`+).*?(?P=ticks)|(?:https?://|www\.)[^\s<>\"”]+|\b\S+@\S+\.\S+"
+    r"(?P<ticks>`+).*?(?P=ticks)|(?:https?://|www\.)[^\s<>\"”]+|\b[\w.+-]+@[\w.-]+\.\w+"
     r"|\]\([^)]+\)|<[^>\n]+>|\b10\.\d{4,9}/\S+|\$[^$\n]+\$",
     re.I,
 )
