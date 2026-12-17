@@ -243,7 +243,7 @@ def check_italic_foreign(text: str, glosarium_dict: dict | None = None) -> list[
                 raw = item.get("asing", "").split("(")[0].strip()
                 if len(raw) >= 3 and not (raw.isupper() and len(raw) <= 5):
                     key = raw.lower()
-                    padanan = item.get("padanan", [])
+                    padanan = item.get("padanan", item.get("baku", []))
                     if isinstance(padanan, str):
                         padanan = [padanan]
                     term_map.setdefault(key, [])

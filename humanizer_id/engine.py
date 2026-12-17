@@ -143,6 +143,7 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
             jenuh_str = item["jenuh"]
             ekonomi_scanners.append((jenuh_str.lower(), jenuh_str, item))
 
+    glos_scanners.sort(key=lambda entry: -len(entry[2]["asing"].split("(")[0].strip()))
     for line_idx, line in enumerate(scan_lines, start=1):
         clean_line = line.strip()
         if not clean_line or clean_line.startswith("```"):
@@ -196,17 +197,24 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
                 })
 
         # 2. Scan Glosarium Lintas Bidang (Istilah Asing Belum Dibakukan & Ungkapan Jenuh)
+        term_spans = []
         for glos_kat, glos_id, item, regex in glos_scanners:
-            if regex.search(clean_line):
+            for term in regex.finditer(clean_line):
+                if any(a < term.end() and term.start() < b for a, b in term_spans):
+                    continue
+                term_spans.append(term.span())
                 findings.append({
                     "baris": line_idx,
                     "kategori": glos_kat,
                     "id": glos_id,
+                    "span": term.span(),
+                    **({"pasti_id": item["pasti_id"]} if "pasti_id" in item else {}),
                     "pola": item["asing"],
                     "saran": [item["baku"]],
                     "penjelasan": item.get("catatan", "Padanan istilah resmi bahasa Indonesia."),
                     "kalimat": lines[line_idx - 1].strip()
                 })
+                break
 
         if ekonomi_scanners:
             clean_lower = clean_line.lower()
@@ -259,6 +267,8 @@ def deduplicate_report_findings(findings):
                     if max(it_span[0], ex_span[0]) < min(it_span[1], ex_span[1]):
                         matched = ex
                         break
+                    if it["kategori"].startswith("glosarium_") and ex["kategori"].startswith("glosarium_"):
+                        continue
                 # Fallback: pola teks serupa
                 it_pola = str(it.get("pola", "")).strip().lower()
                 ex_pola = str(ex.get("pola", "")).strip().lower()

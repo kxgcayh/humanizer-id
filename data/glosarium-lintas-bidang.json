@@ -390,6 +390,120 @@
           "asing": "timer",
           "baku": "pengatur waktu",
           "catatan": "Peranti pengatur nyala-mati perangkat otomatis (Oktavia, Karenisa dkk., Bahan Ajar Pengayaan Bahasa Indonesia, Badan Bahasa 2017, hlm. 77)."
+        },
+        {
+          "asing": "bandwidth",
+          "baku": "lebar pita",
+          "pasti_id": 106871,
+          "catatan": "PASTI, Teknologi Informasi, 106871. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "browser",
+          "baku": "peramban",
+          "pasti_id": 107084,
+          "catatan": "PASTI, Teknologi Informasi, 107084. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "decryption",
+          "baku": "dekripsi",
+          "pasti_id": 108101,
+          "catatan": "PASTI, Teknologi Informasi, 108101. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "encryption",
+          "baku": "enkripsi",
+          "pasti_id": 108595,
+          "catatan": "PASTI, Teknologi Informasi, 108595. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "file",
+          "baku": "berkas",
+          "pasti_id": 108819,
+          "catatan": "PASTI, Teknologi Informasi, 108819. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "firewall",
+          "baku": "tembok api",
+          "pasti_id": 108864,
+          "catatan": "PASTI, Teknologi Informasi, 108864. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "hardware",
+          "baku": "perangkat keras",
+          "pasti_id": 109157,
+          "catatan": "PASTI, Teknologi Informasi, 109157. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "link",
+          "baku": "tautan",
+          "pasti_id": 109745,
+          "catatan": "PASTI, Teknologi Informasi, 109745. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "network",
+          "baku": "jaringan",
+          "pasti_id": 110267,
+          "catatan": "PASTI, Teknologi Informasi, 110267. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "operating system",
+          "baku": "sistem operasi",
+          "pasti_id": 110496,
+          "catatan": "PASTI, Teknologi Informasi, 110496. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "password",
+          "baku": "kata sandi",
+          "pasti_id": 110651,
+          "catatan": "PASTI, Teknologi Informasi, 110651. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "router",
+          "baku": "perute",
+          "pasti_id": 111294,
+          "catatan": "PASTI, Teknologi Informasi, 111294. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "hyperlink",
+          "baku": "hipertaut",
+          "pasti_id": 150107,
+          "catatan": "PASTI, Teknologi Informasi, 150107. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "software",
+          "baku": "perangkat lunak",
+          "pasti_id": 150205,
+          "catatan": "PASTI, Teknologi Informasi, 150205. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "source code",
+          "baku": "kode sumber",
+          "pasti_id": 150244,
+          "catatan": "PASTI, Teknologi Informasi, 150244. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "user interface",
+          "baku": "antarmuka pengguna",
+          "pasti_id": 150698,
+          "catatan": "PASTI, Teknologi Informasi, 150698. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "username",
+          "baku": "nama pengguna",
+          "pasti_id": 150710,
+          "catatan": "PASTI, Teknologi Informasi, 150710. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "web browser",
+          "baku": "peramban web",
+          "pasti_id": 150780,
+          "catatan": "PASTI, Teknologi Informasi, 150780. Periksa konteks teknis sebelum mengganti istilah."
+        },
+        {
+          "asing": "data mining",
+          "baku": "penambangan data",
+          "pasti_id": 172527,
+          "catatan": "PASTI, Teknologi Informasi, 172527. Periksa konteks teknis sebelum mengganti istilah."
         }
       ]
     },

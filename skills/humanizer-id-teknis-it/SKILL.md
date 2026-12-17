@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-teknis-it
 description: Use when auditing or editing Indonesian technical documentation, software engineering docs, IT proposals, READMEs, RFCs, or computer science/engineering papers.
-version: 3.2.0
+version: 3.3.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -53,3 +53,7 @@ Sub-kaidah domain Humanizer ID untuk dokumentasi perangkat lunak, RFC, spesifika
 # Audit dokumentasi teknis atau README berbahasa Indonesia
 python scripts/audit.py docs/arsitektur.md --preset teknis --report
 ```
+
+## Fork terminology review
+
+The fork includes 19 additional IT equivalents checked individually in PASTI. Review each term in context. Preserve quoted interface labels, identifiers and product names. The source checkout lists lookup IDs in `data/vocabulary/it.json`.

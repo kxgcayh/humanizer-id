@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.3.0] — kxgcayh fork
+
+- Add 19 individually checked IT terms and PASTI IDs. Prefer complete phrases and show the glossary equivalent in italic suggestions.
+
 ## [3.2.0] — kxgcayh fork
 
 - Add 18 sourced spelling rules, fix seven malformed reference examples, and build both dataset copies from reviewed changes.

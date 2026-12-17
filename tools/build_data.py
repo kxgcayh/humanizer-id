@@ -31,8 +31,23 @@ def spelling():
     return data
 
 
+def glossary():
+    data = read("glosarium-lintas-bidang.json")
+    tech = data["bidang"]["teknologi_dan_rekayasa"]
+    terms = [item for item in tech["istilah"] if "pasti_id" not in item]
+    seen = {item["asing"].casefold() for item in terms}
+    for term, equivalent, key in read("vocabulary/it.json"):
+        if term.casefold() in seen or term.casefold() == equivalent.casefold():
+            raise ValueError(f"Duplicate or redundant term: {term}")
+        seen.add(term.casefold())
+        terms.append({"asing": term, "baku": equivalent, "pasti_id": key,
+                      "catatan": f"PASTI, Teknologi Informasi, {key}. Periksa konteks teknis sebelum mengganti istilah."})
+    tech["istilah"] = terms
+    return data
+
+
 def build(check=True):
-    datasets = {"kalke-indonesia.json": spelling()}
+    datasets = {"kalke-indonesia.json": spelling(), "glosarium-lintas-bidang.json": glossary()}
     stale = []
     for filename, data in datasets.items():
         raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
