@@ -8,6 +8,9 @@ BIB_HEADING = re.compile(
 _FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 _INLINE = re.compile(
     r"(?P<ticks>`+).*?(?P=ticks)|(?:https?://|www\.)[^\s<>\"”]+|\b[\w.+-]+@[\w.-]+\.\w+"
+    r"|\bInstitut Teknologi Sepuluh Nopember\b"
+    r"|(?<!\w)(?:[A-Z]:\\|\.{0,2}/)[^\s<>]+"
+    r"|\b[\w-]+\.(?:csv|json|md|txt|pdf|docx?|pptx?|xlsx?|html?|py|js|ts|sql|xml|png|jpe?g|zip)\b"
     r"|\]\([^)]+\)|<[^>\n]+>|\b10\.\d{4,9}/\S+|\$[^$\n]+\$",
     re.I,
 )

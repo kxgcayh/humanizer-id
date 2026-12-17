@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.5.0] — kxgcayh fork
+
+- Use local context for definitions, artifacts, questions and time clauses. Protect common filenames, paths and the official ITS name.
+
 ## [3.4.0] — kxgcayh fork
 
 - Add a reproducible 931-sentence Indonesian corpus with pinned licenses and 18 separate synthetic editing controls.

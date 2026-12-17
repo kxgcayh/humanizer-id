@@ -27,6 +27,7 @@ from .academic import (
 from .matchers import match_custom_rules, _find_custom_rule
 from .options import parse_options, PROFILES
 from .integrity import compare_texts, format_comparison
+from .context import first_relevant_match
 from .discourse import check_discourse, rhythm
 from .protection import mask_protected
 from .policy import action, replacements
@@ -173,26 +174,33 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
             span = None
             if compiled_list is not None:
                 for rgx in compiled_list:
-                    m = rgx.search(clean_line)
+                    m = first_relevant_match(entry["id"], rgx, clean_line)
                     if m:
                         matched = True
                         span = m.span()
                         break
             else:
-                m = word_rgx.search(clean_line)
+                m = first_relevant_match(entry["id"], word_rgx, clean_line)
                 if m:
                     matched = True
                     span = m.span()
             if matched:
+                decision = action(entry, m[0])
+                if editable[line_idx - 1].strip()[slice(*span)] != m[0]:
+                    decision = "review"
+                suggestions = entry["saran_pengganti"]
+                if entry["id"] == "VRB-010" and re.match(r"\s+(kepada|bagi)\b", clean_line[m.end():], re.I):
+                    decision = "review"
+                    suggestions = ["Jika memakai ‘membantu’, letakkan penerima langsung setelah verba."]
                 findings.append({
                     "baris": line_idx,
                     "kategori": cat_key,
                     "id": entry["id"],
                     "pola": entry["pola"],
-                    "saran": entry["saran_pengganti"],
+                    "saran": suggestions,
                     "penjelasan": entry["penjelasan"],
                     "kalimat": lines[line_idx - 1].strip(),
-                    "action": (action(entry, m[0]) if editable[line_idx - 1].strip()[slice(*span)] == m[0] else "review"),
+                    "action": decision,
                     "span": span
                 })
 
