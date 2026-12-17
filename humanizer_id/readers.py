@@ -141,7 +141,7 @@ def strip_latex_zones(raw_text: str) -> str:
 
 def read_tex_text(filepath: str) -> str:
     """Baca berkas LaTeX (.tex) dan ekstrak teks prosa dengan nomor baris terjaga."""
-    with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+    with open(filepath, "r", encoding="utf-8", newline="") as f:
         raw = f.read()
     return strip_latex_zones(raw)
 
@@ -153,5 +153,5 @@ def read_document(filepath: str) -> tuple[str, str]:
         return read_docx_text(filepath), "docx"
     if ext == ".tex":
         return read_tex_text(filepath), "tex"
-    with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+    with open(filepath, "r", encoding="utf-8", newline="") as f:
         return f.read(), "text"

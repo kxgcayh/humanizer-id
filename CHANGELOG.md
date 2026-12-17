@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [2.6.1] — kxgcayh fork
+
+- Restrict autofix to reviewed pairs, protect quoted and technical text, and keep status messages off JSON output.
+
 ### Siklus 79–81: Jurnal OpenAlex (`Tanda Baca`, `Huruf Kapital`, `Penulisan Teks`) & EYD V / KBBI (`1.070 -> 1.100` kaidah)
 
 - **Pengambil Jurnal OpenAlex (`work/cari_jurnal.py --title`):** mengunduh 8 PDF baru ke `books/jurnal/` bertopik *kesalahan sintaksis*, *kesalahan tanda baca*, dan *penggunaan huruf kapital*, serta membedah 2 PDF pengembangan bahan ajar & penulisan deskripsi yang tersisa.

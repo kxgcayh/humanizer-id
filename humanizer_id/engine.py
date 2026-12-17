@@ -25,6 +25,8 @@ from .academic import (
     format_score_report,
 )
 from .matchers import match_custom_rules, _find_custom_rule
+from .protection import mask_protected
+from .policy import action, replacements
 from .readers import read_document
 from .report import URUT_PRIORITAS, klasifikasi_prioritas
 
@@ -90,7 +92,7 @@ def load_data(kampus_id=None):
         with open(kampus_path, "r", encoding="utf-8") as f:
             kampus_dict = json.load(f).get("kampus", {}).get(kampus_id.lower())
             if kampus_dict:
-                print(f"[*] Preset kampus aktif: {kampus_dict.get('nama')} ({kampus_id})")
+                print(f"[*] Preset kampus aktif: {kampus_dict.get('nama')} ({kampus_id})", file=sys.stderr)
             else:
                 print(f"[!] Preset kampus '{kampus_id}' tidak ditemukan di pedoman-kampus.json", file=sys.stderr)
 
@@ -105,6 +107,8 @@ def _compile_word_pattern(pattern_str, case_sensitive=False):
 def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"):
     findings = []
     lines = text.splitlines()
+    scan_lines = mask_protected(text, single_terms=True).splitlines()
+    editable = mask_protected(text).splitlines()
 
     # Pre-resolve exclusions and compiled regex scanners once per audit call
     excluded_ids = PRESET_EXCLUSIONS.get(str(preset).lower(), set())
@@ -136,7 +140,7 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
             jenuh_str = item["jenuh"]
             ekonomi_scanners.append((jenuh_str.lower(), jenuh_str, item))
 
-    for line_idx, line in enumerate(lines, start=1):
+    for line_idx, line in enumerate(scan_lines, start=1):
         clean_line = line.strip()
         if not clean_line or clean_line.startswith("```"):
             continue
@@ -152,7 +156,7 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
                     "pola": m_subbab.group(1),
                     "saran": [m_subbab.group(1)[:-1]],
                     "penjelasan": "Pedoman PPKI IPB Edisi Ke-4: Penomoran sub-bab tidak boleh diakhiri titik (gunakan '" + m_subbab.group(1)[:-1] + "').",
-                    "kalimat": clean_line
+                    "kalimat": lines[line_idx - 1].strip()
                 })
 
         # Baris heading markdown murni dilewati untuk audit leksikal teks isi
@@ -183,7 +187,8 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
                     "pola": entry["pola"],
                     "saran": entry["saran_pengganti"],
                     "penjelasan": entry["penjelasan"],
-                    "kalimat": clean_line,
+                    "kalimat": lines[line_idx - 1].strip(),
+                    "action": (action(entry, m[0]) if editable[line_idx-1].strip()[slice(*span)] == m[0] else "review"),
                     "span": span
                 })
 
@@ -197,7 +202,7 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
                     "pola": item["asing"],
                     "saran": [item["baku"]],
                     "penjelasan": item.get("catatan", "Padanan istilah resmi bahasa Indonesia."),
-                    "kalimat": clean_line
+                    "kalimat": lines[line_idx - 1].strip()
                 })
 
         if ekonomi_scanners:
@@ -211,9 +216,11 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
                         "pola": jenuh_str,
                         "saran": [item["lugas"]],
                         "penjelasan": item["alasan"],
-                        "kalimat": clean_line
+                        "kalimat": lines[line_idx - 1].strip()
                     })
 
+    for item in findings:
+        item.setdefault("action", "suggest")
     return findings
 
 def deduplicate_report_findings(findings):
@@ -274,101 +281,43 @@ def fix_text(content, kalke_dict, glosarium_dict=None, kampus_dict=None, preset=
     Return:
         (fixed_content, total_fixes, fix_log)
     """
-    lines = content.splitlines(keepends=True)
-    fixed_lines = []
-    total_fixes = 0
-    fix_log = []
+    excluded = PRESET_EXCLUSIONS.get(preset.lower(), set())
+    mapping = {}
+    for category in kalke_dict["kategori"].values():
+        for entry in category["entri"]:
+            if entry["id"] not in excluded:
+                for source, target in replacements(entry).items():
+                    mapping[source] = (target, entry["id"])
+    if not mapping:
+        return content, 0, []
 
-    # Bangun peta penggantian deterministik dari kalke_dict
-    deterministic_map = {}
-    for cat_key, cat_val in kalke_dict.get("kategori", {}).items():
-        for entry in cat_val.get("entri", []):
-            pola = entry.get("pola", "").strip()
-            if pola.startswith("[telaah]"):
-                continue
-            saran_list = entry.get("saran_pengganti", [])
-            if isinstance(saran_list, str):
-                saran_list = [saran_list]
-            if not saran_list:
-                continue
-
-            # 1. Pola tunggal pendek 1-ke-1
-            saran_pertama = saran_list[0].strip()
-            if (
-                len(pola) <= 40
-                and not any(c in saran_pertama for c in ("/", "...", "[", "("))
-                and not saran_pertama.endswith("-")
-                and not saran_pertama.startswith("-")
-                and re.match(r"^[a-zA-Z0-9\s\-]+$", pola)
-            ):
-                deterministic_map[pola.lower()] = (saran_pertama, entry["id"])
-                continue
-
-            # 2. Pasangan sejajar dipisahkan '/' khusus kategori kata baku & morfologi
-            if (
-                cat_key == "kata_baku_dan_morfologi"
-                and "/" in pola
-                and not any(c in pola for c in ("(", "[", "...", "*", ":"))
-            ):
-                p_parts = [x.strip() for x in pola.split("/")]
-                if len(saran_list) == len(p_parts):
-                    s_parts = [x.strip() for x in saran_list]
-                elif len(saran_list) == 1 and "/" in saran_list[0]:
-                    s_parts = [x.strip() for x in saran_list[0].split("/")]
-                else:
+    choices = "|".join(map(re.escape, sorted(mapping, key=len, reverse=True)))
+    matcher = re.compile(rf"(?<!\w)(?ai:{choices})(?!\w)")
+    log = []
+    result = []
+    visible = mask_protected(content)
+    offset = 0
+    for number, line in enumerate(content.splitlines(True), 1):
+        scan = visible[offset:offset + len(line)]
+        offset += len(line)
+        start = 0
+        if not scan.lstrip("\ufeff \t").startswith("#"):
+            for match in matcher.finditer(scan):
+                original = match[0]
+                target, rule = mapping[original.lower()]
+                if original.isupper():
+                    target = target.upper()
+                elif original[0].isupper():
+                    target = target.capitalize()
+                elif not original.islower():
                     continue
-                if len(p_parts) == len(s_parts) and len(p_parts) >= 2:
-                    for pp, sp in zip(p_parts, s_parts):
-                        if len(pp) < 3 or len(pp) > 40 or len(sp) > 40:
-                            continue
-                        if len(pp.split()) > 3 or len(sp.split()) > 3:
-                            continue
-                        if any(c in sp for c in ("/", "...", "[", "(", ":")):
-                            continue
-                        if sp.endswith("-") or sp.startswith("-"):
-                            continue
-                        if not re.match(r"^[a-zA-Z0-9\s\-]+$", pp):
-                            continue
-                        if not re.match(r"^[a-zA-Z0-9\s\-]+$", sp):
-                            continue
-                        if pp.lower() == sp.lower():
-                            continue
-                        if pp.lower() not in deterministic_map:
-                            deterministic_map[pp.lower()] = (sp, entry["id"])
-
-    # Urutkan pola dari yang terpanjang ke terpendek & kompilasi sekali
-    sorted_patterns = sorted(deterministic_map.keys(), key=len, reverse=True)
-    compiled_fixes = [
-        (re.compile(rf"(?<!\w){re.escape(p)}(?!\w)", re.IGNORECASE), deterministic_map[p][0], deterministic_map[p][1])
-        for p in sorted_patterns
-    ]
-
-    for line_idx, line in enumerate(lines, 1):
-        modified_line = line
-        for pattern_regex, repl, rule_id in compiled_fixes:
-            def make_replacement(match):
-                nonlocal total_fixes
-                orig = match.group(0)
-                # Pertahankan TitleCase atau uppercase jika kata asli diawali huruf kapital
-                if orig.isupper():
-                    res = repl.upper()
-                elif orig[0].isupper():
-                    res = repl[0].upper() + repl[1:]
-                else:
-                    res = repl
-                total_fixes += 1
-                fix_log.append({
-                    "baris": line_idx,
-                    "id": rule_id,
-                    "sebelum": orig,
-                    "sesudah": res
-                })
-                return res
-
-            modified_line = pattern_regex.sub(make_replacement, modified_line)
-        fixed_lines.append(modified_line)
-
-    return ("".join(fixed_lines), total_fixes, fix_log)
+                if original == target:
+                    continue
+                result.extend((line[start:match.start()], target))
+                start = match.end()
+                log.append({"baris": number, "id": rule, "sebelum": original, "sesudah": target})
+        result.append(line[start:])
+    return "".join(result), len(log), log
 
 
 def _format_saran(saran_raw):
@@ -603,6 +552,8 @@ def main():
 
     # Parse --preset flag
     preset = "umum"
+    if json_mode and (do_fix or report_dir or extract_mode or "--demo" in args):
+        sys.exit("--json hanya tersedia untuk audit berkas.")
     if "--preset" in args:
         idx = args.index("--preset")
         if idx + 1 < len(args):
@@ -612,7 +563,7 @@ def main():
             if preset not in PRESET_EXCLUSIONS:
                 print(f"[!] Preset '{preset}' tidak dikenal. Opsi: {', '.join(PRESET_EXCLUSIONS.keys())}", file=sys.stderr)
                 sys.exit(1)
-            print(f"[*] Preset domain aktif: {PRESET_LABELS[preset]}")
+            print(f"[*] Preset domain aktif: {PRESET_LABELS[preset]}", file=sys.stderr)
 
     # Parse --kampus flag
     kampus_id = None
@@ -700,7 +651,7 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
             sys.exit(1)
         fixed_content, fix_count, fix_log = fix_text(content, kalke_dict, glosarium_dict, kampus_dict, preset)
         if write_in_place:
-            with open(filepath, "w", encoding="utf-8") as f:
+            with open(filepath, "w", encoding="utf-8", newline="") as f:
                 f.write(fixed_content)
             print(f"[✓] Berhasil memperbaiki {fix_count} temuan langsung pada berkas: {filepath}")
             if diff_mode:

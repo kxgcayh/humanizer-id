@@ -1,3 +1,10 @@
+## kxgcayh fork
+
+This fork tracks [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id).
+Install this checkout with `python -m pip install .`. The upstream registry packages and badges below refer to the original project.
+
+Preview `--fix --diff` before using `--fix --write`. Only explicitly reviewed spelling and grammar pairs can change. The scanner protects quoted passages, code fences, inline code, links, and bibliography sections. Single-quoted terms can still appear for review. Check proper names and specialist vocabulary manually.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">

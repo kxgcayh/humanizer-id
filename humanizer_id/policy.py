@@ -1,0 +1,45 @@
+"""Only reviewed spelling pairs and explicit reductions can be applied."""
+import re
+
+# IDs are deliberately bounded. New rules always start as suggestions.
+_SPELLING = {
+    *(f"BAK-{i:03}" for i in (1, 2, 3, 4, 5, 7, 8, 9, 10)),
+    *(f"EYD-{i:03}" for i in range(34, 58)),
+    *(f"EYD-{i:03}" for i in (
+        78, 80, 83, 84, 85, 86, 87, 88, 90, 92, 93, 94, 95, 98, 99, 100,
+        101, 105, 106, 107, 108, 111, 113, 115, 116, 120, 121, 122, 123,
+        124, 125, 129, 133, 139, 141, 147, 149, 151, 153, 154, 159, 162,
+        165, 172, 173, 174, 175, 189, 192, 193, 203, 228, 251, 270, 305,
+    )),
+    "BSE-003", "BSE-004",
+}
+# Reviewed subsets of rules with several alternatives.
+_PAIRS = {
+    "TBBBI-001": {"membahas tentang": "membahas"},
+    "TBBBI-004": {"menjelaskan mengenai": "menjelaskan"},
+    "JSK-007": {"pengetauan": "pengetahuan", "cendrung": "cenderung",
+                "defenisi": "definisi", "kesangupan": "kesanggupan"},
+    "JSK-008": {"dikelas": "di kelas", "kejenjang": "ke jenjang", "disana": "di sana",
+                "disini": "di sini", "disitu": "di situ"},
+    "TMS-052": {"keikut sertaan": "keikutsertaan", "cendikia": "cendekia",
+                "cendikiawan": "cendekiawan", "memperngaruhi": "memengaruhi"},
+    "RGM-002": {"ketawa": "tertawa"},
+}
+
+
+def replacements(entry):
+    pattern = entry["pola"].strip()
+    options = entry["saran_pengganti"]
+    if entry["id"] in _SPELLING and isinstance(options, list) and len(options) == 1:
+        if all(re.fullmatch(r"[a-zA-Z -]{2,40}", value) for value in (pattern, options[0])):
+            return {pattern.lower(): options[0]}
+    sources = {s.strip() for s in pattern.split("/")}
+    return {a: b for a, b in _PAIRS.get(entry["id"], {}).items() if a in sources and b in options}
+
+
+def action(entry, matched):
+    if matched.lower() in replacements(entry):
+        return "autofix"
+    return "review" if entry["pola"].startswith("[telaah]") or entry["id"] in {
+        "BAK-006", "UIN-010", "UNJA-005"
+    } else "suggest"
