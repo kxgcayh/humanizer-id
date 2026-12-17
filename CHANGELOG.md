@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [2.7.0] — kxgcayh fork
+
+- Segment Indonesian prose across soft wraps and abbreviations. Show score penalties and require citation review for unresolved author-year references.
+
 ## [2.6.1] — kxgcayh fork
 
 - Restrict autofix to reviewed pairs, protect quoted and technical text, and keep status messages off JSON output.

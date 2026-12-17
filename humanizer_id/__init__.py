@@ -1,6 +1,6 @@
 """Humanizer ID: mesin editorial bahasa Indonesia berbasis 1.100 kaidah preskriptif."""
 
-__version__ = "2.6.1"
+__version__ = "2.7.0"
 
 from .academic import check_citations, check_italic_foreign, check_punctuation_conjunctions, compute_readiness_score  # noqa: F401
 from .audit import audit_text  # noqa: F401

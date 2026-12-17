@@ -670,6 +670,18 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
         return
 
     selected, total_before = filter_findings(findings, only_priorities, top_n)
+    checks = {}
+    if cek_sitasi or score_mode:
+        checks["citations"] = check_citations(content)
+    if cek_miring:
+        checks["italic_foreign"] = check_italic_foreign(content, glosarium_dict)
+    if cek_tanda_baca:
+        checks["punctuation_conjunctions"] = check_punctuation_conjunctions(content)
+    if score_mode:
+        checks["score"] = compute_readiness_score(
+            content, deduplicate_report_findings(findings), citations=checks["citations"],
+            italic=checks.get("italic_foreign", ()), punctuation=checks.get("punctuation_conjunctions", ()),
+        )
     if json_mode:
         payload = {
             "file": filepath,
@@ -678,26 +690,19 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
             "shown_findings": len(selected),
             "findings": selected,
         }
-        if cek_sitasi:
-            payload["citations"] = check_citations(content)
-        if cek_miring:
-            payload["italic_foreign"] = check_italic_foreign(content, glosarium_dict)
-        if cek_tanda_baca:
-            payload["punctuation_conjunctions"] = check_punctuation_conjunctions(content)
-        if score_mode:
-            payload["score"] = compute_readiness_score(content, deduplicate_report_findings(findings))
+        payload.update(checks)
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return
 
     if cek_sitasi or cek_miring or cek_tanda_baca or score_mode:
         if cek_sitasi:
-            print(format_citation_report(check_citations(content), filepath))
+            print(format_citation_report(checks["citations"], filepath))
         if cek_miring:
-            print(format_italic_report(check_italic_foreign(content, glosarium_dict), filepath))
+            print(format_italic_report(checks["italic_foreign"], filepath))
         if cek_tanda_baca:
-            print(format_punctuation_report(check_punctuation_conjunctions(content), filepath))
+            print(format_punctuation_report(checks["punctuation_conjunctions"], filepath))
         if score_mode:
-            print(format_score_report(compute_readiness_score(content, deduplicate_report_findings(findings)), filepath))
+            print(format_score_report(checks["score"], filepath))
         if compact_mode:
             print(format_compact_report(selected, filepath, total_before))
         return
