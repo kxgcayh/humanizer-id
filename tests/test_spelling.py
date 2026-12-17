@@ -12,7 +12,7 @@ def test_reviewed_variants_against_mustakim_2019():
         "hipotesa": "hipotesis", "jadual": "jadwal", "Jum’at": "Jumat", "kwalitas": "kualitas",
         "kwantitas": "kuantitas", "kwitansi": "kuitansi", "methode": "metode", "metoda": "metode",
         "Nopember": "November", "obyek": "objek", "prosen": "persen", "prosentase": "persentase",
-        "produktifitas": "produktivitas", "Rabo": "Rabu", "resiko": "risiko", "sistim": "sistem",
+        "produktifitas": "produktivitas", "Rabo": "Rabu", "Rebo": "Rabu", "resiko": "risiko", "sistim": "sistem",
         "tehnik": "teknik", "technik": "teknik",
     }
     for source, target in pairs.items():
@@ -36,3 +36,13 @@ def test_percent_unit_spelling_preserves_value():
     assert not compare_texts("80 prosen", "80 persen")["needs_review"]
     assert compare_texts("80 prosen", "90 persen")["needs_review"]
     assert compare_texts("80 prosen", "80")["needs_review"]
+
+
+def test_fork_spelling_data():
+    from tools.build_data import build, read
+    build()
+    for key, source, old, new, example in read("spelling/reviewed.json"):
+        expected = example.format(word=old if old == "survey" else new)
+        assert fix_text(example.format(word=old), *DATA)[0] == expected
+        assert fix_text(example.format(word=new), *DATA)[1] == 0
+        assert fix_text(f"“{old}”", *DATA)[1] == 0

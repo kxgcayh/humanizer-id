@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-ejaan-morfologi
 description: Use when fixing ejaan, morfologi, dan bentuk baku Indonesia.
-version: 3.1.0
+version: 3.2.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -365,3 +365,7 @@ Sub-kaidah Humanizer ID. Muat berkas ini setelah `humanizer-id` (induk) menentuk
 5. **Pola:** pelesapan prefiks *meN-/*ber-* berita daring (*tunggu*, *lacak*, *sinergi*), gagal luluh KPST (*mempublikasikan*), salah alomorf/afiks siswa (*berkerja*, *tidurin*, *makan-makanan*) → **Perbaikan:** lengkapi *menunggu*, *melacak*, *bersinergi*, luluh *memublikasikan*, alomorf *bekerja*, verba baku *menidurkan*, dan reduplikasi/serapan tepat (*main-mainan*, *makanan*, *hobi*) (`IMJ-001`; Sari dkk., *Imajeri* 2020; Audina dkk., *Al-Lahjah* 2023).
 6. **Pola:** kata takbaku fonologis baliho (*baso*, *telor*, *coklat*, *duren*, *jl*) serta penyingkatan morf nasal dan sufiks *-in* media sosial (*ngetik*, *nyari*, *disemangatin*) → **Perbaikan:** *bakso*, *telur*, *cokelat*, *durian*, *Jalan*/*Jln.*, *mengetik*, *mencari*, *disemangati* (`LGR-001`; Apriwulan dkk., *Lingua Rima* 2021; Annisa & Amalia, *Silampari Bisa* 2022).
 7. **Pola:** pembalikan fungsi titik-koma, pemenggalan titik sebelum konjungsi/tahun (*tahun 1945.*), koma penghubung antarkalimat hilang (*Oleh karena itu...*), kapitalisasi liar tengah kalimat/nama geografi nonkapital, serta reduplikasi *xx/*2x → **Perbaikan:** tertibkan titik akhir, koma penghubung antarkalimat/anak-induk kalimat/perincian, kapitalisasi nama diri-lembaga-geografi-hari/bulan, dan kata ulang berhubung (`TDB-001`, *Diskursus* 2020; `KHD-001`, *KOHESI* 2022; `BSD-001`, *Basicedu* 2022; `JSP-001`, *JISIP* 2022; `IJO-001`, *IJOEE* 2019 & *JTLR* 2020).
+
+## Fork spelling checks
+
+Use the reviewed `IDK` and `IDE` variants for KBBI spellings and EYD V compound forms. Check the context of English `survey` and preserve quoted spelling. See `references/dictionaries/spelling.md` in the checkout.

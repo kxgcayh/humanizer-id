@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-wacana-retorika
 description: Use when fixing kohesi paragraf & retorika naskah.
-version: 3.1.0
+version: 3.2.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

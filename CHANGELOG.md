@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.2.0] — kxgcayh fork
+
+- Add 18 sourced spelling rules, fix seven malformed reference examples, and build both dataset copies from reviewed changes.
+
 ## [3.1.0] — kxgcayh fork
 
 - Add EPrints and OpenAlex catalogue tools, explicit public PDF downloads and review-only rule extraction.

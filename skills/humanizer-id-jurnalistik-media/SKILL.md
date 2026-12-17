@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-jurnalistik-media
 description: Use when editing Indonesian news, opinion articles, feature essays, or press releases.
-version: 3.1.0
+version: 3.2.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

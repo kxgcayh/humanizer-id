@@ -1,0 +1,20 @@
+[
+  ["IDK-001", "kbbi-izin", "idzin", "izin", "Panitia sudah memperoleh {word} tertulis."],
+  ["IDK-002", "kbbi-kuitansi", "kwetansi", "kuitansi", "Bendahara menyimpan {word} pembelian."],
+  ["IDK-003", "kbbi-survei", "survai", "survei", "Tim kami melakukan {word} lapangan."],
+  ["IDK-004", "kbbi-survei", "survey", "survei", "Kami mencatat hasil {word} kemarin."],
+  ["IDE-001", "eyd-turunan", "pra anggapan", "praanggapan", "Penulis meninjau {word} dalam argumen itu."],
+  ["IDE-002", "eyd-turunan", "semi profesional", "semiprofesional", "Tim {word} itu berlatih setiap pagi."],
+  ["IDE-003", "eyd-turunan", "swa daya", "swadaya", "Warga membangun jembatan secara {word}."],
+  ["IDE-004", "eyd-turunan", "tele wicara", "telewicara", "Dokter mengikuti {word} bersama pasien."],
+  ["IDE-005", "eyd-turunan", "ultra modern", "ultramodern", "Arsitek merancang gedung {word}."],
+  ["IDE-006", "eyd-turunan", "pramu saji", "pramusaji", "Seorang {word} mencatat pesanan."],
+  ["IDE-007", "eyd-turunan", "pramu wisata", "pramuwisata", "Kami didampingi seorang {word}."],
+  ["IDE-008", "eyd-turunan", "pari purna", "paripurna", "Dewan menggelar sidang {word}."],
+  ["IDE-009", "eyd-turunan", "pro aktif", "proaktif", "Petugas bersikap {word} saat menerima laporan."],
+  ["IDE-010", "eyd-turunan", "penghancur leburan", "penghancurleburan", "Peneliti mengamati proses {word} bahan."],
+  ["IDE-011", "eyd-turunan", "segiempat", "segi empat", "Siswa menggambar {word} di papan."],
+  ["IDE-012", "eyd-turunan", "bea siswa", "beasiswa", "Ia menerima {word} selama dua tahun."],
+  ["IDE-013", "eyd-turunan", "belas ungkawa", "belasungkawa", "Kami menyampaikan {word} kepada keluarganya."],
+  ["IDE-014", "eyd-turunan", "super cepat", "supercepat", "Mereka merancang kereta {word}."]
+]

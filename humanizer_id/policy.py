@@ -3,6 +3,8 @@ import re
 
 # IDs are deliberately bounded. New rules always start as suggestions.
 _SPELLING = {
+    *(f"IDK-{i:03}" for i in (1, 2, 3)),
+    *(f"IDE-{i:03}" for i in range(1, 15)),
     *(f"BAK-{i:03}" for i in (1, 2, 3, 4, 5, 7, 8, 9, 10)),
     *(f"EYD-{i:03}" for i in range(34, 58)),
     *(f"EYD-{i:03}" for i in (
@@ -15,6 +17,9 @@ _SPELLING = {
 }
 # Reviewed subsets of rules with several alternatives.
 _PAIRS = {
+    "BPBI-001": {"karir": "karier"},
+    "BPBI-004": {"azas": "asas", "apotik": "apotek"},
+    "TMS-042": {"sekedar": "sekadar"},
     "BPK-015": {"kwalitas": "kualitas", "kwantitas": "kuantitas", "kwitansi": "kuitansi",
                 "jadual": "jadwal"},
     "BPK-016": {"prosen": "persen", "prosentase": "persentase", "kuisioner": "kuesioner"},

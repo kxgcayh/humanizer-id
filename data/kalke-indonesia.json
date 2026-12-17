@@ -465,7 +465,7 @@
       "studi": "Kobak et al., 'Delving into LLM-assisted writing in biomedical publications through excess vocabulary', Science Advances (2025), DOI: 10.1126/sciadv.adt3813",
       "analisis": "Analisis 15,1 juta abstrak PubMed membuktikan lonjakan kosakata berlebih khas LLM: delve (28x), underscore (13,8x), showcase (10,7x). Di bahasa Indonesia, kata-kata ini mengalami kalke menjadi 'menyelami', 'menggarisbawahi secara repetitif', dan 'memamerkan'."
     },
-    "total_entri": 1100
+    "total_entri": 1118
   },
   "kategori": {
     "kalke_terjemahan_mesin": {
@@ -7665,7 +7665,7 @@
           ],
           "penjelasan": "Penyerapan [q] awal menjadi [k] (Badan Bahasa 2016, hlm. 17).",
           "contoh_salah": "Naskah memakai 'kwalitas'.",
-          "contoh_benar": "Perbaikan: '['kualitas']'."
+          "contoh_benar": "Naskah memakai 'kualitas'."
         },
         {
           "id": "LKB-042",
@@ -7675,7 +7675,7 @@
           ],
           "penjelasan": "Bentuk baku 'bebenah'; 'berbenahan' tidak baku (Badan Bahasa 2016, hlm. 17-18).",
           "contoh_salah": "Naskah memakai 'bebenahan'.",
-          "contoh_benar": "Perbaikan: '['bebenah']'."
+          "contoh_benar": "Naskah memakai 'bebenah'."
         },
         {
           "id": "LKB-043",
@@ -7685,7 +7685,7 @@
           ],
           "penjelasan": "Verba 'mempunyai' wajib ganda konsonan p (Badan Bahasa 2016, hlm. 18).",
           "contoh_salah": "Naskah memakai 'memunyai'.",
-          "contoh_benar": "Perbaikan: '['mempunyai']'."
+          "contoh_benar": "Naskah memakai 'mempunyai'."
         },
         {
           "id": "LKB-044",
@@ -7695,7 +7695,7 @@
           ],
           "penjelasan": "Bentuk lisan tidak baku; baku 'mengemil' (Badan Bahasa 2016, hlm. 21-22).",
           "contoh_salah": "Naskah memakai 'ngemil'.",
-          "contoh_benar": "Perbaikan: '['mengemil']'."
+          "contoh_benar": "Naskah memakai 'mengemil'."
         },
         {
           "id": "LKB-045",
@@ -7705,7 +7705,7 @@
           ],
           "penjelasan": "'hatur' bukan kosakata baku naskah formal; gunakan 'disampaikan' (Badan Bahasa 2016, hlm. 18).",
           "contoh_salah": "Naskah memakai 'diaturkan'.",
-          "contoh_benar": "Perbaikan: '['disampaikan']'."
+          "contoh_benar": "Naskah memakai 'disampaikan'."
         },
         {
           "id": "LKB-046",
@@ -7715,7 +7715,7 @@
           ],
           "penjelasan": "Pasangan idiomatis: 'sesuai dengan' (Badan Bahasa 2016, hlm. 19).",
           "contoh_salah": "Naskah memakai 'sesuai fakta'.",
-          "contoh_benar": "Perbaikan: '['sesuai dengan fakta']'."
+          "contoh_benar": "Naskah memakai 'sesuai dengan fakta'."
         },
         {
           "id": "LKB-047",
@@ -7725,7 +7725,7 @@
           ],
           "penjelasan": "Pilihan kata: nomina hasil 'pengganti', bukan nomina proses 'pergantian' (Badan Bahasa 2016, hlm. 16).",
           "contoh_salah": "Naskah memakai 'pergantian nasi'.",
-          "contoh_benar": "Perbaikan: '['pengganti nasi']'."
+          "contoh_benar": "Naskah memakai 'pengganti nasi'."
         },
         {
           "id": "HKT-015",
@@ -13239,9 +13239,207 @@
           "penjelasan": "KBBI (BSE 2008, hlm. 1497) merujuksilangkan bentuk takbaku 'tengkolak' ke lema baku 'tengkulak' (pedagang perantara yang membeli hasil bumi dari petani atau pemilik pertama; peraih).",
           "contoh_salah": "Petani cabai berupaya memutus ketergantungan pada tengkolak melalui pembentukan koperasi pemasaran desa.",
           "contoh_benar": "Petani cabai berupaya memutus ketergantungan pada tengkulak melalui pembentukan koperasi pemasaran desa."
+        },
+        {
+          "id": "IDK-001",
+          "pola": "idzin",
+          "saran_pengganti": [
+            "izin"
+          ],
+          "rujukan": "kbbi-izin",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah izin (kbbi-izin).",
+          "contoh_salah": "Panitia sudah memperoleh idzin tertulis.",
+          "contoh_benar": "Panitia sudah memperoleh izin tertulis."
+        },
+        {
+          "id": "IDK-002",
+          "pola": "kwetansi",
+          "saran_pengganti": [
+            "kuitansi"
+          ],
+          "rujukan": "kbbi-kuitansi",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah kuitansi (kbbi-kuitansi).",
+          "contoh_salah": "Bendahara menyimpan kwetansi pembelian.",
+          "contoh_benar": "Bendahara menyimpan kuitansi pembelian."
+        },
+        {
+          "id": "IDK-003",
+          "pola": "survai",
+          "saran_pengganti": [
+            "survei"
+          ],
+          "rujukan": "kbbi-survei",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah survei (kbbi-survei).",
+          "contoh_salah": "Tim kami melakukan survai lapangan.",
+          "contoh_benar": "Tim kami melakukan survei lapangan."
+        },
+        {
+          "id": "IDK-004",
+          "pola": "survey",
+          "saran_pengganti": [
+            "survei"
+          ],
+          "rujukan": "kbbi-survei",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah survei (kbbi-survei).",
+          "contoh_salah": "Kami mencatat hasil survey kemarin.",
+          "contoh_benar": "Kami mencatat hasil survei kemarin."
+        },
+        {
+          "id": "IDE-001",
+          "pola": "pra anggapan",
+          "saran_pengganti": [
+            "praanggapan"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah praanggapan (eyd-turunan).",
+          "contoh_salah": "Penulis meninjau pra anggapan dalam argumen itu.",
+          "contoh_benar": "Penulis meninjau praanggapan dalam argumen itu."
+        },
+        {
+          "id": "IDE-002",
+          "pola": "semi profesional",
+          "saran_pengganti": [
+            "semiprofesional"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah semiprofesional (eyd-turunan).",
+          "contoh_salah": "Tim semi profesional itu berlatih setiap pagi.",
+          "contoh_benar": "Tim semiprofesional itu berlatih setiap pagi."
+        },
+        {
+          "id": "IDE-003",
+          "pola": "swa daya",
+          "saran_pengganti": [
+            "swadaya"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah swadaya (eyd-turunan).",
+          "contoh_salah": "Warga membangun jembatan secara swa daya.",
+          "contoh_benar": "Warga membangun jembatan secara swadaya."
+        },
+        {
+          "id": "IDE-004",
+          "pola": "tele wicara",
+          "saran_pengganti": [
+            "telewicara"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah telewicara (eyd-turunan).",
+          "contoh_salah": "Dokter mengikuti tele wicara bersama pasien.",
+          "contoh_benar": "Dokter mengikuti telewicara bersama pasien."
+        },
+        {
+          "id": "IDE-005",
+          "pola": "ultra modern",
+          "saran_pengganti": [
+            "ultramodern"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah ultramodern (eyd-turunan).",
+          "contoh_salah": "Arsitek merancang gedung ultra modern.",
+          "contoh_benar": "Arsitek merancang gedung ultramodern."
+        },
+        {
+          "id": "IDE-006",
+          "pola": "pramu saji",
+          "saran_pengganti": [
+            "pramusaji"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah pramusaji (eyd-turunan).",
+          "contoh_salah": "Seorang pramu saji mencatat pesanan.",
+          "contoh_benar": "Seorang pramusaji mencatat pesanan."
+        },
+        {
+          "id": "IDE-007",
+          "pola": "pramu wisata",
+          "saran_pengganti": [
+            "pramuwisata"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah pramuwisata (eyd-turunan).",
+          "contoh_salah": "Kami didampingi seorang pramu wisata.",
+          "contoh_benar": "Kami didampingi seorang pramuwisata."
+        },
+        {
+          "id": "IDE-008",
+          "pola": "pari purna",
+          "saran_pengganti": [
+            "paripurna"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah paripurna (eyd-turunan).",
+          "contoh_salah": "Dewan menggelar sidang pari purna.",
+          "contoh_benar": "Dewan menggelar sidang paripurna."
+        },
+        {
+          "id": "IDE-009",
+          "pola": "pro aktif",
+          "saran_pengganti": [
+            "proaktif"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah proaktif (eyd-turunan).",
+          "contoh_salah": "Petugas bersikap pro aktif saat menerima laporan.",
+          "contoh_benar": "Petugas bersikap proaktif saat menerima laporan."
+        },
+        {
+          "id": "IDE-010",
+          "pola": "penghancur leburan",
+          "saran_pengganti": [
+            "penghancurleburan"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah penghancurleburan (eyd-turunan).",
+          "contoh_salah": "Peneliti mengamati proses penghancur leburan bahan.",
+          "contoh_benar": "Peneliti mengamati proses penghancurleburan bahan."
+        },
+        {
+          "id": "IDE-011",
+          "pola": "segiempat",
+          "saran_pengganti": [
+            "segi empat"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah segi empat (eyd-turunan).",
+          "contoh_salah": "Siswa menggambar segiempat di papan.",
+          "contoh_benar": "Siswa menggambar segi empat di papan."
+        },
+        {
+          "id": "IDE-012",
+          "pola": "bea siswa",
+          "saran_pengganti": [
+            "beasiswa"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah beasiswa (eyd-turunan).",
+          "contoh_salah": "Ia menerima bea siswa selama dua tahun.",
+          "contoh_benar": "Ia menerima beasiswa selama dua tahun."
+        },
+        {
+          "id": "IDE-013",
+          "pola": "belas ungkawa",
+          "saran_pengganti": [
+            "belasungkawa"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah belasungkawa (eyd-turunan).",
+          "contoh_salah": "Kami menyampaikan belas ungkawa kepada keluarganya.",
+          "contoh_benar": "Kami menyampaikan belasungkawa kepada keluarganya."
+        },
+        {
+          "id": "IDE-014",
+          "pola": "super cepat",
+          "saran_pengganti": [
+            "supercepat"
+          ],
+          "rujukan": "eyd-turunan",
+          "penjelasan": "Bentuk baku dalam bahasa Indonesia ialah supercepat (eyd-turunan).",
+          "contoh_salah": "Mereka merancang kereta super cepat.",
+          "contoh_benar": "Mereka merancang kereta supercepat."
         }
       ]
     }
   },
-  "total_entri": 1100
+  "total_entri": 1118
 }
