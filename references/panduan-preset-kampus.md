@@ -17,6 +17,8 @@ Preset kampus menentukan **aturan penyuntingan** yang harus dipatuhi oleh Humani
 
 ## 2. Daftar Preset Kampus Bawaan
 
+Lihat [panduan UNSIA](universities/unsia.md) untuk contoh penggunaan, pengaturan dosen dan batas pemeriksaan.
+
 | Kode Kampus | Institusi | Gaya Sitasi | Kaidah Penyuntingan Khas |
 |---|---|---|---|
 | `ui` | Universitas Indonesia | APA / IEEE | Dwibahasa abstrak, rujukan Tabel/Gambar bernomor bab (Tabel 1.1) |

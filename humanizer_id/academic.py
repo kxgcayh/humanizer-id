@@ -4,6 +4,7 @@ import re
 from .report import klasifikasi_prioritas
 
 from .protection import BIB_HEADING as _BIB_HEADING_RE, mask_protected
+from .ieee import has_numeric, numeric_citations
 from .prose import paragraphs, sentences, words
 
 _ENGLISH_SECTION_HEADING_RE = re.compile(
@@ -88,11 +89,16 @@ def _extract_bib_entries(bib_text: str) -> list[tuple[str, str, str]]:
     return entries
 
 
-def check_citations(text: str) -> dict:
+def check_citations(text: str, style="auto") -> dict:
     """Audit konsistensi sitasi in-text vs Daftar Pustaka serta gaya et al./dkk."""
     text = mask_protected(text, bibliography=False)
     body, bib_text = _split_body_and_bibliography(text)
     in_text = _extract_intext_citations(body)
+    if style not in {"auto", "ieee", "author-year"}:
+        raise ValueError(f"Unknown citation style: {style}")
+    numeric = has_numeric(body, bib_text)
+    if style == "ieee" or (style == "auto" and numeric):
+        return numeric_citations(body, bib_text, author_year=bool(in_text))
     bib_entries = _extract_bib_entries(bib_text)
 
     bib_keys = {(s, y) for s, y, _ in bib_entries}
@@ -108,6 +114,8 @@ def check_citations(text: str) -> dict:
     mixed_etal_dkk = has_etal and has_dkk
 
     return {
+        "style": "author-year",
+        "issues": ["Periksa sitasi numerik dalam naskah bergaya nama-tahun."] if numeric else [],
         "has_bibliography": bool(bib_text.strip()),
         "in_text_count": len(in_text),
         "bibliography_count": len(bib_entries),
@@ -124,6 +132,12 @@ def format_citation_report(result: dict, filename: str = "") -> str:
     lines.append(
         f"Sitasi teks: {result['in_text_count']} | Entri Daftar Pustaka: {result['bibliography_count']}"
     )
+    if result.get("style") == "ieee":
+        lines.append("Gaya sitasi IEEE")
+    lines.extend("[!] " + issue for issue in result.get("issues", []))
+    if result.get("optional") and not result["has_bibliography"] and not result["in_text_count"]:
+        lines.append("Periksa kebutuhan rujukan sesuai instruksi dosen.")
+        return "\n".join(lines)
     if not result["has_bibliography"]:
         lines.append("[!] Bagian 'Daftar Pustaka / Referensi' tidak ditemukan.")
     if result["missing_in_bibliography"]:
@@ -145,6 +159,7 @@ def format_citation_report(result: dict, filename: str = "") -> str:
         and not result["missing_in_bibliography"]
         and not result["uncited_in_bibliography"]
         and not result["mixed_etal_dkk"]
+        and not result.get("issues")
     ):
         lines.append("[✓] Konsistensi sitasi dan Daftar Pustaka bersih.")
     return "\n".join(lines)
@@ -161,6 +176,7 @@ def compute_readiness_score(text: str, findings: list[dict], *, citations=None,
     missing = len(citations["missing_in_bibliography"])
     uncited = len(citations["uncited_in_bibliography"])
     mixed = int(citations["mixed_etal_dkk"])
+    issues = len(citations.get("issues", []))
 
     sentence_count = len(sent_lengths)
     avg_sentence_words = round(sum(sent_lengths) / sentence_count, 1) if sentence_count else 0.0
@@ -178,13 +194,13 @@ def compute_readiness_score(text: str, findings: list[dict], *, citations=None,
     penalties = {
         "language": (counts["HIGH"] * 6 + counts["MEDIUM"] * 3 + counts["LOW"] * 1.5) / norm,
         "long_sentences": long_sentences * 1.5 / norm,
-        "citations": 16 * missing + 2 * uncited + 3 * mixed,
+        "citations": 16 * missing + 2 * uncited + 3 * mixed + 3 * issues,
         "formatting": 3 * (len(italic) + len(punctuation)) / norm,
     }
     score = max(0, round(100 - sum(penalties.values()))) if word_count else 0
     if not word_count:
         grade = "TIDAK ADA TEKS"
-    elif missing:
+    elif missing or issues or (uncited and citations.get("style") == "ieee"):
         grade = "PERIKSA SITASI"
     elif score >= 85:
         grade = "SIAP SUBMIT / BIMBINGAN"

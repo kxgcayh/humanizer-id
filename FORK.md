@@ -1,6 +1,10 @@
-# Humanizer ID 3.6.0
+# Humanizer ID 3.7.0
 
 The [kxgcayh fork](https://github.com/kxgcayh/humanizer-id) builds on [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id/tree/e4807d92af209adf0d074005905dc6fa831ec3e2). Run the examples from this checkout with Python 3.10 or later. The checker uses the standard library and processes drafts locally.
+
+## UNSIA campus checks
+
+See the [UNSIA guide](references/universities/unsia.md) for coursework, general writing and final-project examples. The checker supports `--citation-style auto`, `ieee` and `author-year` on other documents too. Numeric checks use bracketed citations and grade missing references or ordering problems as requiring review. In 3.7, each citation-style or numbering issue adds a three-point deduction. An unknown campus ID now stops the command.
 
 ## Review a draft
 

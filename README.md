@@ -62,7 +62,7 @@ Sejak v2.1.0 panduan editorial dipecah agar hemat konteks agen: induk dimuat dul
 | [skills/humanizer-id-ejaan-morfologi](skills/humanizer-id-ejaan-morfologi/SKILL.md) | 22 blok: EYD V lengkap, PUEBI, peluluhan fonem, gabungan kata, unsur serapan | Naskah ejaan/imbuhan |
 | [skills/humanizer-id-diksi-istilah](skills/humanizer-id-diksi-istilah/SKILL.md) | 14 blok: pilihan kata, peristilahan PUPI, padanan lintas bidang | Naskah istilah teknis |
 | [skills/humanizer-id-naskah-resmi](skills/humanizer-id-naskah-resmi/SKILL.md) | 6 blok: bahasa pewara, surat dinas, metadata jurnal | Naskah resmi/dinas |
-| [skills/humanizer-id-skripsi-kampus](skills/humanizer-id-skripsi-kampus/SKILL.md) | 3 blok: peta 18 preset kampus, kesalahan empiris skripsi, Simpulan vs Saran | Skripsi/tesis/proposal |
+| [skills/humanizer-id-skripsi-kampus](skills/humanizer-id-skripsi-kampus/SKILL.md) | 3 blok: peta 21 preset kampus, kesalahan empiris skripsi, Simpulan vs Saran | Skripsi/tesis/proposal |
 | [skills/humanizer-id-bisnis-korporat](skills/humanizer-id-bisnis-korporat/SKILL.md) | 4 blok: prinsip KISS, surat 5W1H, siaran pers piramida terbalik, jargon bisnis | Memo/proposal/bisnis |
 | [skills/humanizer-id-jurnalistik-media](skills/humanizer-id-jurnalistik-media/SKILL.md) | 4 blok: 7 sifat pers, ekonomi kata Tempo, batas <=20 kata/kalimat, artikel opini | Berita/opini/rilis |
 | [skills/humanizer-id-hukum-regulasi](skills/humanizer-id-hukum-regulasi/SKILL.md) | 3 blok: zona terlarang kontrak/pasal, anti-multimakna, klaim produk realistis | Hukum/regulasi/klaim |
@@ -214,9 +214,11 @@ Dataset terbuka di [data/](data/):
 
 - [data/kalke-indonesia.json](data/kalke-indonesia.json) - 1.118 entri leksikon kalke, verba ringan, pola antisipatif & *WP:AISIGNS*, kaidah morfologi EYD V.
 - [data/glosarium-lintas-bidang.json](data/glosarium-lintas-bidang.json) - 233 padanan istilah baku (Teknologi 90, Bisnis 67, Linguistik 27, Jurnalistik 28, Hukum 21).
-- [data/pedoman-kampus.json](data/pedoman-kampus.json) - 18 preset (16 perguruan tinggi + 2 jurnal nasional).
+- [data/pedoman-kampus.json](data/pedoman-kampus.json) - 21 preset (17 perguruan tinggi + 2 jurnal nasional).
 
 ## Preset Kampus
+
+[UNSIA preset guide](references/universities/unsia.md) · `unsia` · `unsia-ta` · `unsia-tugas`
 
 Konvensi tugas akhir/skripsi spesifik (panduan lengkap: [references/panduan-preset-kampus.md](references/panduan-preset-kampus.md)). Cara pakai: sebutkan nama kampus saat memberi naskah, misalnya *Sunting abstrak skripsi ini dengan preset ugm*.
 
@@ -233,6 +235,9 @@ Konvensi tugas akhir/skripsi spesifik (panduan lengkap: [references/panduan-pres
 | `ub` | Universitas Brawijaya | IEEE / APA | Larangan konjungsi awal kalimat; paragraf min 2 kalimat |
 | `telkom` | Telkom University | IEEE | Format artikel IEEE; sitasi GitHub & dataset publik |
 | `udinus` | Universitas Dian Nuswantoro | IEEE / APA | Black-box testing & pengujian pengguna; kode monospace |
+| `unsia` | Universitas Siber Asia | Otomatis | Tinjauan bahasa akademik dan istilah teknis |
+| `unsia-ta` | UNSIA, tugas akhir | IEEE | Abstrak dwibahasa, sitasi bernomor dan tata letak DOCX |
+| `unsia-tugas` | UNSIA, tugas kuliah | Instruksi dosen | Tugas, UTS dan UAS mengikuti templat masing-masing |
 | `uns` | Universitas Sebelas Maret | APA / IEEE | Bab romawi, sub-bab desimal; abstrak dwibahasa 200-250 kata |
 | `unnes` | Universitas Negeri Semarang | APA 7th | Desimal tanpa titik akhir sub-bab; kutipan >40 kata indent 1.2 cm |
 | `upi` | Universitas Pendidikan Indonesia | APA 7th | Analisis Data & Pembahasan terpisah dari Temuan |

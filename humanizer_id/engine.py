@@ -27,6 +27,7 @@ from .academic import (
 from .matchers import match_custom_rules, _find_custom_rule
 from .options import parse_options, PROFILES
 from .integrity import compare_texts, format_comparison
+from . import unsia
 from .context import first_relevant_match
 from .discourse import check_discourse, rhythm
 from .protection import mask_protected
@@ -92,13 +93,13 @@ def load_data(kampus_id=None):
         with open(glosarium_path, "r", encoding="utf-8") as f:
             glosarium_dict = json.load(f)
 
-    if kampus_id and os.path.exists(kampus_path):
+    if kampus_id:
         with open(kampus_path, "r", encoding="utf-8") as f:
             kampus_dict = json.load(f).get("kampus", {}).get(kampus_id.lower())
             if kampus_dict:
                 print(f"[*] Preset kampus aktif: {kampus_dict.get('nama')} ({kampus_id})", file=sys.stderr)
             else:
-                print(f"[!] Preset kampus '{kampus_id}' tidak ditemukan di pedoman-kampus.json", file=sys.stderr)
+                raise ValueError(f"Preset kampus '{kampus_id}' tidak ditemukan di pedoman-kampus.json")
 
     return kalke_dict, glosarium_dict, kampus_dict
 
@@ -116,6 +117,9 @@ def audit_text(text, kalke_dict, glosarium_dict, kampus_dict=None, preset="umum"
 
     # Pre-resolve exclusions and compiled regex scanners once per audit call
     excluded_ids = PRESET_EXCLUSIONS.get(str(preset).lower(), set())
+    if (kampus_dict or {}).get("id") in unsia.IDS:
+        # The campus review handles personal pronouns using the assignment's register.
+        excluded_ids = excluded_ids | {"MKI-001"}
     is_ipb_kampus = bool(kampus_dict and "ipb" in str(kampus_dict.get("nama", "")).lower())
 
     rule_scanners = []
@@ -458,12 +462,22 @@ def print_report(findings, filename=""):
     print("=" * 72)
 
 def review_text(text, *, profile=None, preset=None, original=None, checks=(),
-                data=None, only=None, top=None):
+                data=None, only=None, top=None, kampus=None, requirements=None,
+                citation_style=None, docx_path=None):
     """Run a read-only review. Filters affect display only, never the score."""
     from . import __version__
     if profile is not None and profile not in PROFILES:
         raise ValueError(f"Unknown profile: {profile}")
-    preset = preset or (PROFILES[profile].preset if profile else "umum")
+    if data is not None and kampus is not None:
+        raise ValueError("Pass either kampus or preloaded data")
+    kalke, glossary, campus = data if data is not None else load_data(kampus)
+    is_unsia = (campus or {}).get("id") in unsia.IDS
+    if is_unsia:
+        campus = unsia.configure(campus, requirements, citation_style)
+        citation_style = campus["citation_style"]
+    elif requirements is not None:
+        raise ValueError("Requirements need an UNSIA preset")
+    preset = preset or (PROFILES[profile].preset if profile else "akademik" if is_unsia else "umum")
     if preset not in PRESET_EXCLUSIONS:
         raise ValueError(f"Unknown preset: {preset}")
     enabled = set(checks)
@@ -472,19 +486,26 @@ def review_text(text, *, profile=None, preset=None, original=None, checks=(),
     unknown = enabled.difference(PROFILES["academic"].checks)
     if unknown:
         raise ValueError(f"Unknown checks: {sorted(unknown)}")
-    kalke, glossary, campus = data if data is not None else load_data()
+    if is_unsia:
+        enabled.update(("cek_miring", "cek_tanda_baca"))
+    if citation_style:
+        enabled.add("cek_sitasi")
     findings = audit_text(text, kalke, glossary, campus, preset, discourse="cek_wacana" in enabled)
     selected, total = filter_findings(findings, only, top)
     result = {
         "schema_version": 1, "version": __version__, "preset": preset, "profile": profile,
         "total_findings": total, "shown_findings": len(selected), "findings": selected,
     }
+    if is_unsia:
+        result["campus"] = unsia.campus_review(text, campus, docx_path)
     if original is not None:
         result["comparison"] = compare_texts(original, text)
     if "cek_wacana" in enabled:
         result["rhythm"] = rhythm(text)
     if {"cek_sitasi", "score"} & enabled:
-        result["citations"] = check_citations(text)
+        result["citations"] = check_citations(text, citation_style or "auto")
+        if is_unsia and campus["id"] == "unsia-tugas" and citation_style == "auto":
+            result["citations"]["optional"] = True
     if "cek_miring" in enabled:
         result["italic_foreign"] = check_italic_foreign(text, glossary)
     if "cek_tanda_baca" in enabled:
@@ -497,6 +518,11 @@ def review_text(text, *, profile=None, preset=None, original=None, checks=(),
             text, deduplicate_report_findings(findings), citations=result["citations"],
             italic=result.get("italic_foreign", ()), punctuation=result.get("punctuation_conjunctions", ()),
         )
+        if is_unsia and result["score"]["grade"] == "SIAP SUBMIT / BIMBINGAN":
+            if result["campus"]["issues"]:
+                result["score"]["grade"] = "PERIKSA PEDOMAN KAMPUS"
+            elif campus["id"] == "unsia-ta":
+                result["score"]["grade"] = "PERIKSA SYARAT MANUAL"
         if result.get("comparison", {}).get("needs_review"):
             result["score"]["grade"] = "PERIKSA PERUBAHAN MAKNA"
     return result
@@ -504,6 +530,8 @@ def review_text(text, *, profile=None, preset=None, original=None, checks=(),
 
 def _format_checks(result, filename):
     sections = []
+    if "campus" in result:
+        sections.append(unsia.format_campus(result["campus"]))
     if "comparison" in result:
         sections.append(format_comparison(result["comparison"]))
     for key, formatter in (("citations", format_citation_report),
@@ -539,7 +567,9 @@ def main():
         print("    --fix            Lakukan perbaikan otomatis (autofix) pada bentuk leksikal deterministik")
         print("    --write, -w      Tulis hasil perbaikan langsung ke berkas asli (digunakan bersama --fix)")
         print("    --report         Tulis temuan bernomor ke humanizer/audit-NNN-YYYY-MM-DD.md (mode AFTER; naskah tidak diubah)")
-        print("    --kampus <id>    Gunakan aturan format spesifik kampus (ui, itb, ugm, its, ipb, undip, unpad, unair, ub, telkom, udinus)")
+        print("    --kampus <id>    Preset kampus, termasuk unsia, unsia-ta, unsia-tugas, ipb, ui")
+        print("    --citation-style auto, ieee, atau author-year")
+        print("    --requirements <berkas.json>  Aturan khusus dosen untuk preset UNSIA")
         print("    --profile <nama> Pilih proofread, academic, essay, atau business")
         print("    --compare <asal> Bandingkan penanda makna dengan naskah asal")
         print("    --preset <nama>  Preset domain audit: umum (default), akademik, dinas, jurnalistik")
@@ -568,7 +598,7 @@ def main():
 
     try:
         kalke_dict, glosarium_dict, kampus_dict = load_data(kampus_id)
-    except FileNotFoundError as exc:
+    except (ValueError, OSError) as exc:
         print(f"[!] {exc}", file=sys.stderr)
         sys.exit(2)
 
@@ -636,12 +666,22 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
             original, _ = read_document(options.compare)
         except (ValueError, OSError) as exc:
             sys.exit(str(exc))
-    result = review_text(
-        content, profile=options.profile, preset=preset, original=original,
-        data=(kalke_dict, glosarium_dict, kampus_dict),
-        checks=[key for key in PROFILES["academic"].checks if getattr(options, key)],
-        only=only_priorities, top=top_n,
-    )
+    try:
+        requirements = None
+        if options.requirements:
+            with open(options.requirements, encoding="utf-8") as stream:
+                requirements = json.load(stream)
+            if not isinstance(requirements, dict):
+                raise ValueError("Requirements must be a JSON object")
+        result = review_text(
+            content, profile=options.profile, preset=preset, original=original,
+            data=(kalke_dict, glosarium_dict, kampus_dict),
+            checks=[key for key in PROFILES["academic"].checks if getattr(options, key)],
+            only=only_priorities, top=top_n, citation_style=options.citation_style,
+            requirements=requirements, docx_path=filepath if doc_type == "docx" else None,
+        )
+    except (ValueError, OSError) as exc:
+        sys.exit(str(exc))
     selected = result["findings"]
     total_before = result["total_findings"]
     if options.json:

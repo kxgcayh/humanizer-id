@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-skripsi-kampus
 description: Use when editing Indonesian theses, dissertations, or research proposals with campus presets.
-version: 3.6.0
+version: 3.7.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -15,11 +15,11 @@ metadata:
 
 # Humanizer ID — Skripsi & Preset Kampus
 
-Sub-kaidah domain Humanizer ID untuk **skripsi, tesis, disertasi, dan proposal riset mahasiswa** sesuai konvensi **18 preset perguruan tinggi & jurnal** di `data/pedoman-kampus.json` serta temuan empiris jurnal kesalahan skripsi. Muat berkas ini setelah `humanizer-id` (induk) bersama preset kampus yang diminta pengguna.
+Sub-kaidah domain Humanizer ID untuk **skripsi, tesis, disertasi, dan proposal riset mahasiswa** sesuai konvensi **21 preset perguruan tinggi & jurnal** di `data/pedoman-kampus.json` serta temuan empiris jurnal kesalahan skripsi. Muat berkas ini setelah `humanizer-id` (induk) bersama preset kampus yang diminta pengguna.
 
 ---
 
-### A. Peta 18 Preset Kampus & Konvensi Wajib (`data/pedoman-kampus.json`)
+### A. Peta 21 Preset Kampus & Konvensi Wajib (`data/pedoman-kampus.json`)
 
 | Kode | Institusi | Gaya Sitasi | Kaidah Teknis & Editorial Khas |
 |---|---|---|---|
@@ -34,6 +34,9 @@ Sub-kaidah domain Humanizer ID untuk **skripsi, tesis, disertasi, dan proposal r
 | `ub` | Universitas Brawijaya | IEEE / APA | Larangan konjungsi di awal kalimat; paragraf minimal 2 kalimat efektif |
 | `telkom` | Telkom University | IEEE | Format artikel IEEE; tautan repositori GitHub & dataset publik di pustaka |
 | `udinus` | UDINUS | IEEE / APA | Wajib memuat pengujian *black-box* & uji pengguna; kode *monospace* |
+| `unsia` | Universitas Siber Asia | Otomatis | Tinjauan bahasa akademik dan istilah teknis |
+| `unsia-ta` | UNSIA, tugas akhir | IEEE | Abstrak dwibahasa, sitasi bernomor dan tata letak DOCX |
+| `unsia-tugas` | UNSIA, tugas kuliah | Instruksi dosen | Tugas, UTS dan UAS mengikuti templat masing-masing |
 | `uns` | Universitas Sebelas Maret | APA / IEEE | Bab Romawi, sub-bab desimal; abstrak dwibahasa 200–250 kata |
 | `unnes` | Universitas Negeri Semarang | APA 7th | Sub-bab desimal tanpa titik akhir; kutipan langsung >40 kata *indent* 1,2 cm |
 | `upi` | Universitas Pendidikan Indonesia | APA 7th | Bab Analisis Data & Pembahasan terpisah tegas dari Temuan |

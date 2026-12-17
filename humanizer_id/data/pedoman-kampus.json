@@ -295,6 +295,61 @@
         "Proporsi halaman artikel pemikiran/reviu teori: Pendahuluan (10%), Kajian Literatur dan Pembahasan/Pengembangan Teori (70%), Simpulan dan Saran (20%).",
         "Pustaka acuan diurutkan secara alfabetis dan kronologis."
       ]
+    },
+    "unsia": {
+      "nama": "Universitas Siber Asia (UNSIA)",
+      "pedoman": "Profil umum untuk penulisan akademik di UNSIA",
+      "id": "unsia",
+      "gaya_sitasi_umum": "Sesuai pedoman program studi atau mata kuliah",
+      "citation_style": "auto",
+      "formal": true,
+      "aturan_khusus": [
+        "Tinjau ragam bahasa dan istilah teknis. Cocokkan gaya sitasi dengan pedoman program studi."
+      ]
+    },
+    "unsia-ta": {
+      "nama": "Universitas Siber Asia (UNSIA) — Tugas Akhir",
+      "pedoman": "Pedoman Teknis Penulisan Tugas Akhir, April 2024, Bab III–IV",
+      "sumber": "https://fliphtml5.com/zaajb/jvgm/Pedoman_Penulisan_Tugas_Akhir_%28Validasi%29/",
+      "id": "unsia-ta",
+      "gaya_sitasi_umum": "IEEE",
+      "citation_style": "ieee",
+      "formal": true,
+      "require_abstracts": true,
+      "abstract_max_words": 200,
+      "max_keywords": 5,
+      "margin_cm": {
+        "atas": 3.0,
+        "bawah": 3.0,
+        "kiri": 4.0,
+        "kanan": 3.0
+      },
+      "paper": "A4",
+      "font": "Times New Roman",
+      "font_pt": 12,
+      "spacing": 1.5,
+      "abstract_spacing": 1.0,
+      "indent_cm": 1.5,
+      "alignment": "both",
+      "aturan_khusus": [
+        "Konfirmasikan pedoman terbaru dan templat program studi.",
+        "Periksa panjang laporan 10–30 halaman pada PDF akhir.",
+        "Periksa apakah abstrak bahasa Indonesia dan Inggris muat dalam satu halaman.",
+        "Periksa halaman awal berangka Romawi kecil dan posisi nomor halaman pada awal bab.",
+        "Periksa judul bab, judul tabel di atas tabel, serta judul gambar di bawah gambar.",
+        "Periksa bukti kemiripan Turnitin setelah sidang sesuai pedoman 2024 (maksimal 30%)."
+      ]
+    },
+    "unsia-tugas": {
+      "nama": "Universitas Siber Asia (UNSIA) — Tugas, UTS, dan UAS",
+      "pedoman": "Instruksi dosen dan templat mata kuliah",
+      "id": "unsia-tugas",
+      "gaya_sitasi_umum": "Sesuai instruksi dosen",
+      "citation_style": "auto",
+      "formal": false,
+      "aturan_khusus": [
+        "Periksa instruksi dosen, templat, batas halaman, aturan sitasi, dan ketentuan penggunaan AI."
+      ]
     }
   }
 }

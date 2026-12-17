@@ -1,5 +1,6 @@
 """CLI options and editorial presets. Profiles never enable file writes."""
 import argparse
+from .unsia import CITATION_STYLES, IDS
 from dataclasses import dataclass
 
 
@@ -30,7 +31,9 @@ def parse_options(args, presets):
     parser.add_argument("--only")
     parser.add_argument("--top", type=int)
     parser.add_argument("--preset", choices=presets, type=str.lower)
-    parser.add_argument("--kampus")
+    parser.add_argument("--kampus", type=str.lower)
+    parser.add_argument("--citation-style", choices=CITATION_STYLES)
+    parser.add_argument("--requirements", metavar="FILE.json")
     parser.add_argument("--profile", choices=PROFILES)
     parser.add_argument("--compare", metavar="ORIGINAL")
     options = parser.parse_args(args)
@@ -48,6 +51,10 @@ def parse_options(args, presets):
         parser.error("--json dan --compare hanya tersedia untuk audit berkas.")
     if options.fix and any(getattr(options, key) for key in PROFILES["academic"].checks):
         parser.error("Jalankan pemeriksaan terpisah dari --fix.")
+    if options.requirements and options.kampus not in IDS:
+        parser.error("--requirements memerlukan preset UNSIA.")
+    if (options.requirements or options.citation_style) and (options.demo or options.fix or options.extract):
+        parser.error("Gunakan --requirements dan --citation-style untuk audit berkas.")
     if options.profile:
         profile = PROFILES[options.profile]
         options.preset = options.preset or profile.preset
@@ -55,5 +62,8 @@ def parse_options(args, presets):
             for key in profile.checks:
                 setattr(options, key, True)
             options.compact = True
+    if options.kampus in IDS:
+        options.preset = options.preset or "akademik"
+        options.compact = True
     options.preset = options.preset or "umum"
     return options

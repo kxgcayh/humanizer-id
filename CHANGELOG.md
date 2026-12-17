@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.7.0] — kxgcayh fork
+
+- Add UNSIA general, coursework and final-project presets with local lecturer overrides, IEEE checks, bilingual abstract review and read-only DOCX formatting checks. Reject unknown campus identifiers.
+
 ## [3.6.0] — kxgcayh fork
 
 - Verify packaged data, reviewed spelling and terminology, and 19 journal records. Correct the inherited Disastra citation and a duplicate example. Add offline validation to CI.
