@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [2.9.0] — kxgcayh fork
+
+- Compare ordered quantities, negation, modality, references, quotes and links. Add proofread, academic, essay and business profiles and guard in-place writes.
+
 ## [2.8.0] — kxgcayh fork
 
 - Add --cek-wacana, five review cues with source lines, and descriptive sentence-length statistics.

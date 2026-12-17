@@ -25,6 +25,8 @@ from .academic import (
     format_score_report,
 )
 from .matchers import match_custom_rules, _find_custom_rule
+from .options import parse_options
+from .integrity import compare_texts, format_comparison
 from .discourse import check_discourse, rhythm
 from .protection import mask_protected
 from .policy import action, replacements
@@ -454,6 +456,8 @@ def main():
         print("    --write, -w      Tulis hasil perbaikan langsung ke berkas asli (digunakan bersama --fix)")
         print("    --report         Tulis temuan bernomor ke humanizer/audit-NNN-YYYY-MM-DD.md (mode AFTER; naskah tidak diubah)")
         print("    --kampus <id>    Gunakan aturan format spesifik kampus (ui, itb, ugm, its, ipb, undip, unpad, unair, ub, telkom, udinus)")
+        print("    --profile <nama> Pilih proofread, academic, essay, atau business")
+        print("    --compare <asal> Bandingkan penanda makna dengan naskah asal")
         print("    --preset <nama>  Preset domain audit: umum (default), akademik, dinas, jurnalistik")
         print("    --compact        Laporan ringkas 1 baris per temuan (hemat token untuk agen AI)")
         print("    --only <prio>    Saring prioritas temuan, mis. high atau high,medium (HIGH/MEDIUM/LOW)")
@@ -468,120 +472,17 @@ def main():
         print("    --json           Keluarkan hasil audit/sitasi/skor dalam format JSON terstruktur")
         sys.exit(0)
 
-    args = sys.argv[1:]
-
-    # Parse --fix, --write, --compact, --diff, --extract, --cek-sitasi, --cek-miring, --cek-tanda-baca, --score, --json flags
-    discourse = "--cek-wacana" in args
-    if discourse:
-        args.remove("--cek-wacana")
-    do_fix = False
-    write_in_place = False
-    compact_mode = False
-    diff_mode = False
-    extract_mode = False
-    cek_sitasi = False
-    cek_miring = False
-    cek_tanda_baca = False
-    score_mode = False
-    json_mode = False
-    if "--fix" in args:
-        do_fix = True
-        args.remove("--fix")
-    if "--write" in args:
-        write_in_place = True
-        args.remove("--write")
-    if "-w" in args:
-        write_in_place = True
-        args.remove("-w")
-    if "--compact" in args:
-        compact_mode = True
-        args.remove("--compact")
-    if "--diff" in args:
-        diff_mode = True
-        args.remove("--diff")
-    if "--extract" in args:
-        extract_mode = True
-        args.remove("--extract")
-    if "--cek-sitasi" in args:
-        cek_sitasi = True
-        args.remove("--cek-sitasi")
-    if "--cek-miring" in args:
-        cek_miring = True
-        args.remove("--cek-miring")
-    if "--cek-tanda-baca" in args:
-        cek_tanda_baca = True
-        args.remove("--cek-tanda-baca")
-    if "--score" in args:
-        score_mode = True
-        args.remove("--score")
-    if "--json" in args:
-        json_mode = True
-        args.remove("--json")
-
-    # Parse --only flag
-    only_priorities = None
-    if "--only" in args:
-        idx = args.index("--only")
-        if idx + 1 >= len(args):
-            print("[!] --only membutuhkan nilai prioritas (mis. high atau high,medium).", file=sys.stderr)
-            sys.exit(1)
-        raw_only = args[idx + 1]
-        args.pop(idx + 1)
-        args.pop(idx)
-        parsed_only = [p.strip().upper() for p in raw_only.split(",") if p.strip()]
-        invalid = [p for p in parsed_only if p not in URUT_PRIORITAS]
-        if not parsed_only or invalid:
-            print(f"[!] Prioritas tidak dikenal: '{raw_only}'. Opsi: HIGH, MEDIUM, LOW", file=sys.stderr)
-            sys.exit(1)
-        only_priorities = set(parsed_only)
-
-    # Parse --top flag
-    top_n = None
-    if "--top" in args:
-        idx = args.index("--top")
-        if idx + 1 >= len(args):
-            print("[!] --top membutuhkan angka bulat positif.", file=sys.stderr)
-            sys.exit(1)
-        raw_top = args[idx + 1]
-        args.pop(idx + 1)
-        args.pop(idx)
-        try:
-            top_n = int(raw_top)
-            if top_n < 1:
-                raise ValueError
-        except ValueError:
-            print(f"[!] Nilai --top harus bilangan bulat >= 1, bukan '{raw_top}'.", file=sys.stderr)
-            sys.exit(1)
-
-    # Parse --report (mode AFTER: laporan bernomor, naskah tidak diubah)
-    report_dir = None
-    if "--report" in args:
-        report_dir = "humanizer"
-        args.remove("--report")
-
-    # Parse --preset flag
-    preset = "umum"
-    if json_mode and (do_fix or report_dir or extract_mode or "--demo" in args):
-        sys.exit("--json hanya tersedia untuk audit berkas.")
-    if "--preset" in args:
-        idx = args.index("--preset")
-        if idx + 1 < len(args):
-            preset = args[idx + 1].lower()
-            args.pop(idx + 1)
-            args.pop(idx)
-            if preset not in PRESET_EXCLUSIONS:
-                print(f"[!] Preset '{preset}' tidak dikenal. Opsi: {', '.join(PRESET_EXCLUSIONS.keys())}", file=sys.stderr)
-                sys.exit(1)
-            print(f"[*] Preset domain aktif: {PRESET_LABELS[preset]}", file=sys.stderr)
-
-    # Parse --kampus flag
-    kampus_id = None
-    if "--kampus" in args:
-        idx = args.index("--kampus")
-        if idx + 1 < len(args):
-            kampus_id = args[idx + 1]
-            args.pop(idx + 1)
-            args.pop(idx)
+    options = parse_options(sys.argv[1:], PRESET_EXCLUSIONS)
+    preset = options.preset
+    if preset != "umum":
+        print(f"[*] Preset domain aktif: {PRESET_LABELS[preset]}", file=sys.stderr)
+    kampus_id = options.kampus
+    filepath = options.file
+    only_priorities, top_n = options.only, options.top
+    discourse = options.cek_wacana
+    cek_sitasi, cek_miring = options.cek_sitasi, options.cek_miring
+    cek_tanda_baca, score_mode = options.cek_tanda_baca, options.score
+    compact_mode = options.compact
 
     try:
         kalke_dict, glosarium_dict, kampus_dict = load_data(kampus_id)
@@ -589,14 +490,7 @@ def main():
         print(f"[!] {exc}", file=sys.stderr)
         sys.exit(2)
 
-    if report_dir is not None:
-        if args and args[0] == "--demo":
-            print("[!] --report tidak berlaku untuk --demo.", file=sys.stderr)
-            sys.exit(1)
-        if not args:
-            print("[!] --report butuh berkas naskah.", file=sys.stderr)
-            sys.exit(1)
-        filepath = args[0]
+    if options.report:
         if not os.path.exists(filepath):
             print(f"[!] Berkas tidak ditemukan: {filepath}", file=sys.stderr)
             sys.exit(1)
@@ -607,12 +501,12 @@ def main():
             sys.exit(1)
         from .report import tulis_laporan
         findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
-        report_path = tulis_laporan(findings, filepath, report_dir)
+        report_path = tulis_laporan(findings, filepath, "humanizer")
         print(f"[✓] Laporan audit bernomor ditulis: {report_path}")
         print(f"    Temuan: {len(findings)} (prioritas HIGH/MEDIUM/LOW di laporan)")
         return
 
-    if args and args[0] == "--demo":
+    if options.demo:
         sample_text = """
 Di era digital yang berkembang dengan sangat pesat saat ini, pemrosesan bahasa alami memegang peranan yang sangat krusial.
 Dalam penelitian ini peneliti melakukan implementasi arsitektur Transformer dan menguji performa cache database.
@@ -622,7 +516,7 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
         """
         findings = audit_text(sample_text, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
         demo_label = f"Teks Demo (Preset Kampus: {kampus_id or 'Umum'})"
-        if extract_mode:
+        if options.extract:
             selected, _ = filter_findings(findings, only_priorities, top_n)
             print(extract_problem_lines(sample_text, selected))
             return
@@ -636,11 +530,6 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
                 print(f"(+{total_before - len(selected)} temuan lain disembunyikan oleh filter --only/--top)")
         return
 
-    if not args:
-        print("[!] Tentukan berkas yang ingin diperiksa.", file=sys.stderr)
-        sys.exit(1)
-
-    filepath = args[0]
     if not os.path.exists(filepath):
         print(f"[!] Berkas tidak ditemukan: {filepath}", file=sys.stderr)
         sys.exit(1)
@@ -651,21 +540,23 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
         print(f"[!] {exc}", file=sys.stderr)
         sys.exit(1)
 
-    if do_fix:
-        if write_in_place and doc_type in ("docx", "tex"):
+    if options.fix:
+        if options.write and doc_type in ("docx", "tex"):
             print(
                 f"[!] --write belum didukung untuk berkas .{doc_type} agar struktur dokumen tetap aman; gunakan --fix --diff atau --report.",
                 file=sys.stderr,
             )
             sys.exit(1)
         fixed_content, fix_count, fix_log = fix_text(content, kalke_dict, glosarium_dict, kampus_dict, preset)
-        if write_in_place:
+        if options.write:
+            if compare_texts(content, fixed_content)["needs_review"]:
+                sys.exit("Penanda makna berubah. Tinjau hasil --fix --diff sebelum menyunting.")
             with open(filepath, "w", encoding="utf-8", newline="") as f:
                 f.write(fixed_content)
             print(f"[✓] Berhasil memperbaiki {fix_count} temuan langsung pada berkas: {filepath}")
-            if diff_mode:
+            if options.diff:
                 print(format_fix_diff(fix_log, filepath))
-        elif diff_mode:
+        elif options.diff:
             print(format_fix_diff(fix_log, filepath))
         else:
             print(f"[*] Hasil autofix ({fix_count} penggantian diterapkan):\n")
@@ -673,13 +564,19 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
         return
 
     findings = audit_text(content, kalke_dict, glosarium_dict, kampus_dict, preset, discourse=discourse)
-    if extract_mode:
+    if options.extract:
         selected, _ = filter_findings(findings, only_priorities, top_n)
         print(extract_problem_lines(content, selected))
         return
 
     selected, total_before = filter_findings(findings, only_priorities, top_n)
-    checks = {}
+    checks = {"preset": preset, "profile": options.profile}
+    if options.compare:
+        try:
+            original, _ = read_document(options.compare)
+        except (ValueError, OSError) as exc:
+            sys.exit(str(exc))
+        checks["comparison"] = compare_texts(original, content)
     if discourse:
         checks["rhythm"] = rhythm(content)
     if cek_sitasi or score_mode:
@@ -693,7 +590,9 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
             content, deduplicate_report_findings(findings), citations=checks["citations"],
             italic=checks.get("italic_foreign", ()), punctuation=checks.get("punctuation_conjunctions", ()),
         )
-    if json_mode:
+    if options.compare and checks["comparison"]["needs_review"] and score_mode:
+        checks["score"]["grade"] = "PERIKSA PERUBAHAN MAKNA"
+    if options.json:
         payload = {
             "file": filepath,
             "doc_type": doc_type,
@@ -705,6 +604,8 @@ Meskipun akurat, bukan berarti arsitektur ini tanpa kompromi performa.
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return
 
+    if options.compare:
+        print(format_comparison(checks["comparison"]))
     if cek_sitasi or cek_miring or cek_tanda_baca or score_mode:
         if cek_sitasi:
             print(format_citation_report(checks["citations"], filepath))
