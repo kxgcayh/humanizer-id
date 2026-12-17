@@ -15,6 +15,24 @@ _SPELLING = {
 }
 # Reviewed subsets of rules with several alternatives.
 _PAIRS = {
+    "BPK-015": {"kwalitas": "kualitas", "kwantitas": "kuantitas", "kwitansi": "kuitansi",
+                "jadual": "jadwal"},
+    "BPK-016": {"prosen": "persen", "prosentase": "persentase", "kuisioner": "kuesioner"},
+    "BPK-017": {"sistim": "sistem", "metoda": "metode", "methode": "metode",
+                "hipotesa": "hipotesis", "diagnosa": "diagnosis"},
+    "BPK-018": {"obyek": "objek", "subyek": "subjek"},
+    "BPK-027": {"produktifitas": "produktivitas", "kreatifitas": "kreativitas",
+                "sensitifitas": "sensitivitas", "kompetitifitas": "kompetitivitas"},
+    "BPK-028": {"pebruari": "Februari", "nopember": "November"},
+    "BPK-029": {"jum'at": "Jumat", "rabo": "Rabu", "rebo": "Rabu"},
+    "BPK-030": {"tehnik": "teknik", "technik": "teknik"},
+    "BPK-031": {"photo copi": "fotokopi", "foto copy": "fotokopi"},
+    "TMS-036": {"akte": "akta", "beaya": "biaya", "efektip": "efektif",
+                "effektif": "efektif", "effisien": "efisien"},
+    "TIQ-003": {"aktifitas": "aktivitas"},
+    "BPBI-002": {"antri": "antre", "atlit": "atlet", "faksimil": "faksimile",
+                 "filem": "film", "ijin": "izin", "khabar": "kabar", "kongkrit": "konkret",
+                 "tentram": "tenteram", "jiarah": "ziarah"},
     "TBBBI-001": {"membahas tentang": "membahas"},
     "TBBBI-004": {"menjelaskan mengenai": "menjelaskan"},
     "JSK-007": {"pengetauan": "pengetahuan", "cendrung": "cenderung",
@@ -33,8 +51,16 @@ def replacements(entry):
     if entry["id"] in _SPELLING and isinstance(options, list) and len(options) == 1:
         if all(re.fullmatch(r"[a-zA-Z -]{2,40}", value) for value in (pattern, options[0])):
             return {pattern.lower(): options[0]}
-    sources = {s.strip() for s in pattern.split("/")}
-    return {a: b for a, b in _PAIRS.get(entry["id"], {}).items() if a in sources and b in options}
+    pairs = _PAIRS.get(entry["id"])
+    if not pairs:
+        return {}
+    if entry["id"] == "TIQ-003":
+        return pairs if "aktifitas → aktivitas" in options else {}
+    sources = {s.strip().lower() for s in pattern.split("/")}
+    result = {a: b for a, b in pairs.items() if a in sources and b in options}
+    if "jum'at" in result:
+        result["jum’at"] = result["jum'at"]
+    return result
 
 
 def action(entry, matched):

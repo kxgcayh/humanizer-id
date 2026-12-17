@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.0.1] — kxgcayh fork
+
+- Restore reviewed Indonesian spelling pairs, including kwalitas, ijin and kwitansi. Keep isolated English words for review.
+
 ## [3.0.0] — kxgcayh fork
 
 - Share a versioned review result across the Python API, CLI and numbered reports. Add a reproducible safety benchmark and install skills from this fork.

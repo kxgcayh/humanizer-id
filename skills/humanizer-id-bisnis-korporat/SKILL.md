@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-bisnis-korporat
 description: Use when editing Indonesian corporate, executive, proposal, memo, or press release prose.
-version: 3.0.0
+version: 3.0.1
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

@@ -8,7 +8,7 @@ _MARKERS = {
     "quantities": re.compile(
         r"(?:(?:[<>≤≥=±]|[<>]=|Rp)\s*)?[+-]?\d+(?:[.,]\d+)*"
         r"(?:[ \t]*(?:%|°[CF]|(?:kg|mg|g|mm|cm|km|m|ml|L|ms|s|Hz|MHz|GB|MB|Mbps|"
-        r"detik|menit|jam|hari|bulan|tahun|persen|orang|sampel|juta|miliar|milyar|triliun|trilyun)\b))?"
+        r"detik|menit|jam|hari|bulan|tahun|persen|prosen|orang|sampel|juta|miliar|milyar|triliun|trilyun)\b))?"
     ),
     "negation": re.compile(r"\b(?:tidak|tak|bukan|belum|tanpa|jangan|kecuali)\b", re.I),
     "modality": re.compile(
@@ -30,7 +30,7 @@ def _markers(pattern, text, category):
         if category == "modality":
             token = token.casefold().replace("cendrung", "cenderung")
         if category == "quantities":
-            token = token.replace("milyar", "miliar").replace("trilyun", "triliun")
+            token = token.replace("prosen", "persen").replace("milyar", "miliar").replace("trilyun", "triliun")
         values.append(token)
     return values
 

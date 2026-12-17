@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-sintaksis
 description: Use when fixing sintaksis & kalimat efektif Indonesia.
-version: 3.0.0
+version: 3.0.1
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

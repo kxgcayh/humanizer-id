@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-surat-dinas
 description: Use when auditing or editing Indonesian official letters, government memos, institutional circulars, official notices, or formal MC/protocol scripts.
-version: 3.0.0
+version: 3.0.1
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
