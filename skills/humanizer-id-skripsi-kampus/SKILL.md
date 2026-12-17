@@ -1,7 +1,7 @@
 ---
 name: humanizer-id-skripsi-kampus
 description: Use when editing Indonesian theses, dissertations, or research proposals with campus presets.
-version: 3.0.1
+version: 3.1.0
 author: Hafizh Muzani / Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

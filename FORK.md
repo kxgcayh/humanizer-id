@@ -1,4 +1,4 @@
-# Humanizer ID 3.0.0
+# Humanizer ID 3.x
 
 The [kxgcayh fork](https://github.com/kxgcayh/humanizer-id) builds on [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id/tree/e4807d92af209adf0d074005905dc6fa831ec3e2). Run the examples from this checkout with Python 3.10 or later. The checker uses the standard library and processes drafts locally.
 
@@ -48,3 +48,5 @@ python scripts/benchmark.py
 ```
 
 The 3.0.0 benchmark checks 964 active rule examples individually. The reviewed list changed 100 examples, with 94 exact matches to the supplied corrections. Six received partial edits that leave other choices to an editor. All 964 reference corrections and 36 clean controls stayed unchanged. A second pass made no further changes. These are regression checks on the bundled examples. They do not measure performance on unseen writing or predict authorship.
+
+See the [maintainer guide](tools/README.md) for book and journal discovery and rule extraction.

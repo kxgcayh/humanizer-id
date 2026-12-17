@@ -4,6 +4,10 @@ Semua perubahan penting pada proyek ini dicatat di berkas ini. Format mengikuti 
 
 ## [Belum dirilis]
 
+## [3.1.0] — kxgcayh fork
+
+- Add EPrints and OpenAlex catalogue tools, explicit public PDF downloads and review-only rule extraction.
+
 ## [3.0.1] — kxgcayh fork
 
 - Restore reviewed Indonesian spelling pairs, including kwalitas, ijin and kwitansi. Keep isolated English words for review.
